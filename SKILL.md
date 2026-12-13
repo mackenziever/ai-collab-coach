@@ -80,7 +80,7 @@ Infine cerca le **collisioni**: quali due rischi si sommano (es. documento lungo
 
 **Output della fase** (per te, e in breve per l'utente): una **mappa dei rischi** di massimo 3 voci, in ordine di gravità, ognuna con la contromisura che finirà nel prompt.
 
-**Se l'utente ha portato un prompt già scritto, il punteggio numerico è obbligatorio**: è ciò che rende il miglioramento verificabile invece che a parole. Leggi `references/audit-scorecard.md` per i criteri di ogni livello; in sintesi, 12 voci da 0 a 2 (0 = assente o controproducente, 1 = presente ma lasco, 2 = presente e verificabile), N/A se non pertinente:
+**Se l'utente ha portato un prompt già scritto, il punteggio numerico è obbligatorio**: è ciò che rende il miglioramento verificabile invece che a parole. **Prima di assegnare i punti apri con Read `references/audit-scorecard.md`**: senza i criteri di ogni livello il punteggio diventa una stima a occhio, cioè proprio ciò che la scheda serve a evitare. In sintesi, 12 voci da 0 a 2 (0 = assente o controproducente, 1 = presente ma lasco, 2 = presente e verificabile), N/A se non pertinente:
 - A1 modalità e perimetro · A2 *Product* · A3 *Process* · A4 *Performance*
 - B1 ancoraggio (*Next Token Prediction*) · B2 fonti/attualità (*Knowledge*) · B3 contesto (*Working Memory*) · B4 controllo (*Steerability*)
 - C1 anti-*sycophancy* · C2 anti-*verbosity* · C3 anti-*over-caution* · C4 calibrazione dell'incertezza
@@ -170,6 +170,8 @@ Controllo della risposta:
 - Performance: …
 Fiducia calibrata: verifica a mano [parte] con [fonte/strumento] prima di usarla.
 ````
+
+**Prompt da migliorare** (ingresso B): la risposta si apre sempre con `Audit — prima: X/Y (Z%)`, seguito da voci N/A e 3 voci più basse. Se segui il percorso rapido, nello stesso turno consegni anche il prompt riscritto e la riga `Audit — prima: X/Y (Z%) → dopo: X/Y (Z%)`; se fai domande, il `dopo` arriva con la consegna del turno successivo. Mai un punteggio senza numeri ("basso", "medio").
 
 **Diagnosi di un output sbagliato** (loop): sintomo → proprietà/impronta → posizione sul continuum → affinamento da applicare (diff del prompt, non riscrittura).
 
