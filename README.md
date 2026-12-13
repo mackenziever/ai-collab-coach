@@ -18,6 +18,10 @@ Cinque fasi, ognuna con un criterio di passaggio esplicito:
 
 Se la richiesta è già chiara e a basso rischio, il coach salta le domande, dichiara i default che ha adottato e consegna subito il prompt.
 
+Quando porti un prompt già scritto, il coach lo valuta con una scheda di 12 voci (4D, 4 proprietà del modello, 4 impronte del fine-tuning, più un malus per le collisioni) e ti mostra il punteggio prima e dopo la riscrittura, così il miglioramento si misura e non si dichiara.
+
+Ha template pronti per le tre modalità (*Automation*, *Augmentation*, *Agency*) e per i tipi di prompt con regole proprie: system prompt e CLAUDE.md, istruzioni per agenti e sotto-agenti, descrizioni di skill, prompt per altri strumenti AI, ripresa di un lavoro in una nuova sessione, nota di trasparenza sull'uso dell'AI.
+
 ## Struttura
 
 ```
@@ -26,7 +30,10 @@ ai-collab-coach/
 ├── references/
 │   ├── capabilities-diagnostic.md        # continuum, impronte, collisioni, matrice sintomo → fix
 │   ├── fluency-4d-playbook.md            # 4D, modalità, tecniche, loop, checklist di Diligence
-│   └── question-bank.md                  # domande per fase e per sintomo, trasformazioni debole → solido
+│   ├── question-bank.md                  # domande per fase e per sintomo, trasformazioni debole → solido
+│   ├── audit-scorecard.md                # punteggio di un prompt (4D × 4 proprietà × 4 impronte), report prima/dopo
+│   ├── templates.md                      # template per modalità e tipi di prompt (system prompt, agenti, skill…), nota di trasparenza
+│   └── worked-examples.md                # 5 sessioni complete, una per ogni tipo di richiesta
 └── extras/
     └── trigger-hook.py                   # facoltativo: attivazione garantita (vedi sotto)
 ```

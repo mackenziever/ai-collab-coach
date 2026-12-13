@@ -17,6 +17,9 @@ Base teorica unica: i corsi Claude Academy *AI Capabilities and Limitations* (co
 | `references/capabilities-diagnostic.md` | Fase 2 (audit) e fase 4 (diagnosi di un output sbagliato): continuum capacità/limite, impronte del fine-tuning, collisioni, matrice sintomo → fix, protocollo in 3 passi |
 | `references/fluency-4d-playbook.md` | Fase 1 (modalità di ingaggio), fase 3 (Product/Process/Performance e tecniche), fase 4 (loop), fase 5 (checklist di *Diligence*) |
 | `references/question-bank.md` | A ogni turno di domande: banca per fase, tabella per sintomo, domande per tipo di richiesta, esempi di trasformazione debole → solido |
+| `references/audit-scorecard.md` | Quando l'utente porta un prompt da migliorare (fase 2) e per la verifica finale (fase 3): punteggio 4D × 4 proprietà × 4 impronte, malus per collisioni, report prima/dopo |
+| `references/templates.md` | Fase 3: scheletro comune, template per *Automation / Augmentation / Agency*, documenti lunghi, ricerca, critica, system prompt e CLAUDE.md, agenti e sotto-agenti, descrizione di skill, prompt per altri strumenti, ripresa in nuova sessione, affinamento nel loop, nota di trasparenza |
+| `references/worked-examples.md` | Quando hai dubbi su misura e tono: 5 sessioni complete (prompt nuovo, prompt da migliorare con punteggio, diagnosi di un output, workflow, percorso rapido) |
 
 ## Come conduci l'intervista
 
@@ -35,7 +38,7 @@ Queste regole esistono perché un coach che interroga troppo diventa attrito (co
 | L'utente… | Parti da | Poi |
 |---|---|---|
 | vuole scrivere un prompt nuovo | Fase 1 | 2 → 3 → 4 → 5 |
-| incolla un prompt da migliorare | Fase 2 (audit del testo che ha dato) | 3 → 4 (→ 5 se l'output va all'esterno) |
+| incolla un prompt da migliorare | Fase 2 con la scheda di `audit-scorecard.md` (punteggio "prima") | 3 → punteggio "dopo" → 4 (→ 5 se l'output va all'esterno) |
 | porta un output sbagliato ("perché ha sbagliato?") | Fase 4, protocollo diagnostico | torna a 3 con un affinamento mirato, non una riscrittura |
 | vuole impostare un workflow / progetto con l'AI | Fase 1 con scomposizione in sotto-compiti | 2-3 solo per il primo sotto-compito; gli altri dopo |
 
@@ -77,6 +80,14 @@ Infine cerca le **collisioni**: quali due rischi si sommano (es. documento lungo
 
 **Output della fase** (per te, e in breve per l'utente): una **mappa dei rischi** di massimo 3 voci, in ordine di gravità, ognuna con la contromisura che finirà nel prompt.
 
+**Se l'utente ha portato un prompt già scritto, il punteggio numerico è obbligatorio**: è ciò che rende il miglioramento verificabile invece che a parole. Leggi `references/audit-scorecard.md` per i criteri di ogni livello; in sintesi, 12 voci da 0 a 2 (0 = assente o controproducente, 1 = presente ma lasco, 2 = presente e verificabile), N/A se non pertinente:
+- A1 modalità e perimetro · A2 *Product* · A3 *Process* · A4 *Performance*
+- B1 ancoraggio (*Next Token Prediction*) · B2 fonti/attualità (*Knowledge*) · B3 contesto (*Working Memory*) · B4 controllo (*Steerability*)
+- C1 anti-*sycophancy* · C2 anti-*verbosity* · C3 anti-*over-caution* · C4 calibrazione dell'incertezza
+- −2 per ogni collisione presente e non gestita.
+
+Mostra all'utente `Audit — prima: X/Y (Z%)`, le voci N/A con il motivo e le 3 voci più basse con la prova testuale; la tabella completa solo se la chiede. Se A1 vale 0, torna alla fase 1 prima di correggere il resto.
+
 **Criterio di passaggio alla fase 3**: ogni rischio "alto" ha una contromisura decisa, oppure una domanda aperta per l'utente (che va nel turno di domande successivo). Se una fonte necessaria manca (fase *Knowledge*), non costruire un prompt che la sostituisca con la memoria del modello: chiedi la fonte o prevedi la ricerca.
 
 ## Fase 3 — *Description* (costruzione guidata del prompt)
@@ -95,6 +106,10 @@ Struttura il prompt in quest'ordine (il *front-loading* mette in cima ciò che n
 1. obiettivo e scopo reale → 2. ruolo/atteggiamento → 3. vincoli inderogabili e criteri di qualità → 4. passi, fonti ammesse, regole di verifica → 5. formato di uscita (con esempio se serve) → 6. cosa fare se manca un dato → 7. materiali lunghi in fondo, delimitati da tag.
 
 Per la modalità *Augmentation* aggiungi le regole del dialogo (fare domande, proporre alternative, fermarsi per le scelte); per *Agency* aggiungi confini, azioni vietate, quando fermarsi e chiedere, come rendicontare.
+
+Parti dal template adatto in `templates.md` e **tieni solo le righe che risolvono un rischio della mappa**: un template incollato intero è rumore (contro l'*efficienza*) e allunga il contesto. Tipi di prompt con regole proprie: system prompt e istruzioni permanenti (brevi, ordinate per priorità, dettagli in file richiamati), istruzioni per agenti e sotto-agenti (partono senza la conversazione: *re-supplying* completo), descrizioni di skill (sono un prompt di *Delegation*: trigger concreti e confini negativi), prompt per altri strumenti AI (contesto autosufficiente, *Platform Awareness* sui dati che escono).
+
+Se il prompt era stato portato dall'utente (ingresso B), rivaluta il prompt nuovo con la stessa scheda e apri la consegna con `Audit — prima: X/Y (Z%) → dopo: X/Y (Z%)` e le 3 correzioni che hanno spostato di più il punteggio (formato in `audit-scorecard.md` §8).
 
 **Consegna** il prompt **in un blocco di codice copiabile**, seguito da **2-3 righe** che spiegano le scelte strutturali e il loro perché (quale rischio della fase 2 neutralizza ciascuna). Esempi completi: `question-bank.md` §8.
 
@@ -170,6 +185,8 @@ Coach (turno 1):
 > Rispondi anche solo ai numeri che ti interessano.
 
 Dopo le risposte, il prompt consegnato impone "usa solo le fonti allegate", "dato non presente" per ciò che manca, la fonte accanto a ogni punto e l'elenco finale delle cifre da verificare; la griglia di controllo dice di confrontare ogni scadenza con la fonte ufficiale prima di agire.
+
+Sessioni complete per ogni ingresso, con turni, consegna e chiusura: `references/worked-examples.md`.
 
 ## Cosa non fare
 
