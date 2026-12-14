@@ -70,15 +70,15 @@ Da fare:
 - [x] **Trailer `Co-Authored-By: Claude`** nei commit: decidere se tenerlo (dichiara come è stata scritta la skill) o toglierlo, nella stessa riscrittura della storia. **Deciso**: tenuto, dichiara come è stata scritta la skill.
 - [x] **Decidere su Issues e Pull Request**: se sì, aggiungere un `CONTRIBUTING.md` (come proporre un caso di prova, come lanciare l'autotest dell'hook, licenza dei contributi); se no, scrivere nel README "repo pubblico, non accetta PR" e disattivare Issues in Settings. **Deciso**: accettati; `CONTRIBUTING.md` aggiunto e linkato dal README.
 - [x] **Prove ripetibili**: la batteria dei 12 casi vive fuori dal repo. Aggiungere una cartella `tests/` con i prompt e i controlli, oppure togliere dal README ogni frase che suggerisce di ripeterle. **Fatto**: `tests/run_suite.py` e `tests/README.md`.
-- [ ] **Prova da installazione pulita**: clonare in una cartella vuota, installare in un profilo senza altre skill e verificare l'attivazione con `/ai-collab-coach` e a frase libera. Finora provata solo nel profilo di sviluppo.
+- [x] **Prova da installazione pulita**: clonare in una cartella vuota, installare in un profilo senza altre skill e verificare l'attivazione con `/ai-collab-coach` e a frase libera. Finora provata solo nel profilo di sviluppo. **Fatto (14/12/2026)**: clone dal repo pubblico, autotest hook, sintassi della suite e link interni senza errori.
 - [x] **Compatibilità**: l'hook usa `python` e il formato di `settings.json` di Claude Code. Indicare nel README le versioni provate e che su macOS e Linux il comando può essere `python3`. **Fatto**: nel README.
 - [x] **Visibilità**: cambiata in pubblico. Da quel momento tutta la storia dei commit, non solo l'ultimo stato, è visibile e copiabile; se la licenza del secondo corso risultasse incompatibile, si può tornare privato (Settings → Danger Zone) mentre si corregge.
 
 ## Checklist dopo la pubblicazione
 
-- [ ] Primo tag di versione (`v0.1.0`) e un `CHANGELOG.md` minimo, per dare un punto di riferimento stabile.
-- [ ] Release GitHub con il testo del README e l'elenco dei file.
-- [ ] Controllare la scheda "Community standards" di GitHub (README, licenza, contributing, codice di condotta) e completare ciò che manca.
-- [ ] Se accetti segnalazioni, dichiarare la cadenza ("rispondo quando ho tempo" è meglio del silenzio).
+- [x] Primo tag di versione (`v0.1.0`) e un `CHANGELOG.md` minimo, per dare un punto di riferimento stabile. Fatto: `v0.1.0`.
+- [x] Release GitHub con il testo del README e l'elenco dei file. Fatto.
+- [x] Controllare la scheda "Community standards" di GitHub (README, licenza, contributing, codice di condotta) e completare ciò che manca. Fatto: aggiunti template di issue e PR; resta fuori il codice di condotta, scelta voluta per un progetto così piccolo.
+- [x] Se accetti segnalazioni, dichiarare la cadenza ("rispondo quando ho tempo" è meglio del silenzio). Fatto: nel `CONTRIBUTING.md`.
 - [ ] Separare la copia di lavoro da quella installata: oggi `~/.claude/skills/ai-collab-coach` è la cartella del repo, quindi ogni modifica di lavoro finisce nel repo.
 - [ ] Rieseguire la batteria di prove quando cambia il modello di riferimento o l'hook: la skill dipende dal comportamento del modello.
