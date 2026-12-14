@@ -34,8 +34,10 @@ ai-collab-coach/
 │   ├── audit-scorecard.md                # punteggio di un prompt (4D × 4 proprietà × 4 impronte), report prima/dopo
 │   ├── templates.md                      # template per modalità e tipi di prompt (system prompt, agenti, skill…), nota di trasparenza
 │   └── worked-examples.md                # 5 sessioni complete, una per ogni tipo di richiesta
-└── extras/
-    └── trigger-hook.py                   # facoltativo: attivazione garantita (vedi sotto)
+├── extras/
+│   └── trigger-hook.py                   # facoltativo: attivazione garantita (vedi sotto)
+└── tests/
+    └── run_suite.py                      # batteria di 12 casi con controlli automatici (vedi tests/README.md)
 ```
 
 ## Installazione
@@ -43,6 +45,8 @@ ai-collab-coach/
 ```bash
 git clone https://github.com/mackenziever/ai-collab-coach.git ~/.claude/skills/ai-collab-coach
 ```
+
+Richiede Claude Code. L'hook facoltativo richiede Python 3 (su macOS e Linux usa `python3` al posto di `python` nel comando). Provata su Claude Code con Python 3.14 su Windows 11.
 
 Puoi invocarla esplicitamente con `/ai-collab-coach` oppure lasciare che Claude Code la scelga da solo quando chiedi di scrivere, migliorare o diagnosticare un prompt.
 
@@ -98,8 +102,16 @@ Batteria di 12 casi lanciati in sessioni pulite con controlli automatici sulle r
 
 Le correzioni del primo giro hanno riguardato l'attivazione (frasi non riconosciute dall'hook) e il punteggio, che il modello stimava a occhio: ora `SKILL.md` impone di aprire prima `references/audit-scorecard.md` e di dare sempre i numeri.
 
+Puoi ripetere le prove con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
+
 **Limiti:** prove fatte su un solo modello (Sonnet) con un caso o due per tipo, quindi dimostrano che il metodo funziona, non quanto sia robusto su richieste molto diverse; i controlli sono espressioni regolari, non un giudizio umano; sessioni lunghe di molti turni non provate.
 
 ## Licenza e attribuzione
 
 Contenuto rilasciato con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), la stessa del corso *AI Fluency: Framework and foundations* (Rick Dakan, Joseph Feller e Anthropic) da cui deriva. Concetti e terminologia vengono dai corsi Claude Academy citati sopra; questa skill è una rielaborazione personale e non è un prodotto ufficiale di Anthropic.
+
+Il corso *AI Capabilities and Limitations* non dichiara una licenza (ho cercato sulle pagine del corso su Anthropic Academy e Coursera): da lì la skill riprende solo concetti e nomi dei termini, descritti con parole proprie, senza riportare il testo del corso.
+
+## Contribuire
+
+Segnalazioni e pull request sono benvenute: vedi [`CONTRIBUTING.md`](CONTRIBUTING.md). Rispondo quando ho tempo.

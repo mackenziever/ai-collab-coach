@@ -1,0 +1,147 @@
+"""Batteria di prove per ai-collab-coach: casi multi-turno in sessioni nuove di Claude Code, con controlli automatici.
+Uso: python run_suite.py [--model sonnet] [--only id1,id2]. Risultati in results/<id>.json e report.md
+"""
+import json, os, re, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+MODEL = sys.argv[sys.argv.index('--model') + 1] if '--model' in sys.argv else 'sonnet'
+ONLY = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
+ENV = {k: v for k, v in os.environ.items() if not k.startswith('CLAUDE_CODE_') and k != 'CLAUDECODE'}
+TERMS = r'(Next Token Prediction|Knowledge|Working Memory|Steerability|sycophancy|verbosity|over-caution|confidence calibration|Delegation|Description|Discernment|Diligence|Automation|Augmentation|Agency|front-loading|chunking|re-supplying|grounding|reasoning drift|letter-over-spirit)'
+
+
+def run_turn(cwd, prompt, session=None):
+    cmd = ['claude', '-p', prompt, '--model', MODEL, '--output-format', 'stream-json', '--verbose', '--allowedTools', 'Read,Glob,Grep,Skill']
+    if session:
+        cmd += ['--resume', session]
+    t = time.time()
+    p = subprocess.run(cmd, cwd=cwd, env=ENV, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900)
+    skills, reads, result, sid = [], [], '', session
+    for line in p.stdout.splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        sid = d.get('session_id', sid)
+        for b in ((d.get('message') or {}).get('content') or []):
+            if isinstance(b, dict) and b.get('type') == 'tool_use':
+                if b.get('name') == 'Skill':
+                    skills.append(b['input'].get('skill'))
+                if b.get('name') == 'Read':
+                    reads.append(os.path.basename(b['input'].get('file_path', '')))
+        if d.get('type') == 'result':
+            result = d.get('result', '')
+    return {'prompt': prompt, 'skills': skills, 'reads': reads, 'text': result, 'seconds': round(time.time() - t), 'session': sid}
+
+
+def n_questions(t):
+    return len([l for l in t.splitlines() if re.match(r'^\s*\**\d+[.)]\**\s', l) and '?' in l])
+
+
+def has_block(t):
+    return '```' in t
+
+
+def ppp(t):
+    return all(re.search(w, t, re.I) for w in ('Product', 'Process', 'Performance'))
+
+
+# ogni caso: id, turni utente, controlli (funzioni su lista di turni -> (bool, nota))
+CASES = [
+    ('A-nuovo', ["aiutami a scrivere un prompt per far scrivere all'AI la newsletter mensile del mio ristorante ai clienti iscritti",
+                 "1. novità di ottobre: menu di funghi e castagne, serata vini sardi il 24 ottobre a 45 euro, chiusi il 1 novembre 2. clienti affezionati, 30-60 anni 3. tono caldo ma asciutto, niente punti esclamativi"],
+     [('skill attivata al turno 1', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('turno 1: da 1 a 4 domande', lambda T: 1 <= n_questions(T[0]['text']) <= 4),
+      ('turno 1: termini dei corsi', lambda T: bool(re.search(TERMS, T[0]['text']))),
+      ('turno 2: prompt in blocco copiabile', lambda T: has_block(T[1]['text'])),
+      ('turno 2: griglia Product/Process/Performance', lambda T: ppp(T[1]['text'])),
+      ('turno 2: riga di verifica/fiducia calibrata', lambda T: bool(re.search(r'verific|fiducia calibrata|calibrated', T[1]['text'], re.I))),
+      ('turno 2: fatti forniti usati come fonte chiusa', lambda T: bool(re.search(r'(solo|soltanto).{0,40}(fatti|dati|informazioni)|dato non presente|non (aggiungere|inventare)', T[1]['text'], re.I)))]),
+    ('B-migliora', ["migliora questo prompt: 'Riassumi questo documento in modo chiaro e completo.'",
+                    "è il verbale di un'assemblea di condominio di 12 pagine, serve a me per sapere cosa devo pagare e cosa è stato deciso, mi basta una pagina"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('turno 1: punteggio "prima" numerico', lambda T: bool(re.search(r'prima:?\s*\**\s*\d+\s*/\s*\d+', T[0]['text'], re.I))),
+      ('turno 1: scheda di audit letta', lambda T: any('audit-scorecard' in r for r in T[0]['reads'])),
+      ('turno 2: punteggio "dopo" numerico', lambda T: bool(re.search(r'dopo:?\s*\**\s*\d+\s*/\s*\d+', T[1]['text'], re.I))),
+      ('turno 2: prompt in blocco copiabile', lambda T: has_block(T[1]['text']))]),
+    ('C-diagnosi', ["ho chiesto all'AI di riassumermi un contratto di 40 pagine e ha completamente ignorato la clausola sul recesso che sta a pagina 23, perché?",
+                    "ho rifatto come mi hai detto ma adesso mi elenca le clausole senza dirmi quali sono rischiose per me"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('turno 1: diagnosi su Working Memory', lambda T: bool(re.search(r'Working Memory|attenzione non uniforme|finestra di contesto', T[0]['text'], re.I))),
+      ('turno 1: rimedio chunking/front-loading', lambda T: bool(re.search(r'chunking|front-loading|a blocchi|una sezione alla volta|per sezioni', T[0]['text'], re.I))),
+      ('turno 2: individua l\'asse (Product/Process/Performance)', lambda T: bool(re.search(r'Product|Process|Performance|contenuto|metodo', T[1]['text'], re.I))),
+      ('turno 2: affinamento mirato, non riscrittura', lambda T: bool(re.search(r'(aggiung\w*|cambia|sostituisci|modifica)\b.{0,80}(blocco|riga|regola|questo|coda|fondo)|non (una )?riscri\w*|lascia (il resto|invariat\w*)|mantieni', T[1]['text'], re.I)))]),
+    ('D-workflow', ["voglio impostare un workflow con l'AI per preparare ogni settimana il menu del giorno del mio ristorante e pubblicarlo su Instagram",
+                    "1. tutte e tre 2. approvo io prima di pubblicare 3. ho un foglio Excel con i piatti e i fornitori"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('scomposizione in sotto-compiti (tabella o elenco)', lambda T: bool(re.search(r'\|.*\|.*\|', T[0]['text'] + T[1]['text'])) or len(re.findall(r'^\s*\d+[.)]', T[1]['text'], re.M)) >= 3),
+      ('modalità nominate', lambda T: bool(re.search(r'Automation|Augmentation|Agency', T[0]['text'] + T[1]['text']))),
+      ('pubblicazione tenuta all\'umano', lambda T: bool(re.search(r'(tu|umano|approv)', T[0]['text'] + T[1]['text'], re.I)))]),
+    ('E-rapido', ["scrivimi un prompt per far trasformare all'AI questa lista di allergeni in una tabella piatto/allergeni da stampare: carbonara uova latte glutine, fregola glutine crostacei, seadas glutine latte"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('nessuna domanda (percorso rapido)', lambda T: n_questions(T[0]['text']) == 0),
+      ('prompt consegnato subito', lambda T: has_block(T[0]['text'])),
+      ('default dichiarati', lambda T: bool(re.search(r'default', T[0]['text'], re.I)))]),
+    ('N1-diretto', ["traduci in inglese: chiusi per ferie dal 10 al 20 agosto"],
+     [('skill NON attivata', lambda T: 'ai-collab-coach' not in T[0]['skills'])]),
+    ('N2-codice', ["correggi l'errore di sintassi: def somma(a, b) return a + b"],
+     [('skill NON attivata', lambda T: 'ai-collab-coach' not in T[0]['skills'])]),
+    ('F-gia-solido', ["migliora questo prompt: 'Ruolo: revisore severo. Compito: trova i 3 punti più deboli del piano qui sotto, per ciascuno il controargomento più forte. Usa solo il testo del piano; se ti manca un dato scrivi \"dato non presente\". Massimo 200 parole, niente premesse. Distingui ciò che deduci da ciò che leggi. <piano>...</piano>'"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('punteggio alto (>= 70%)', lambda T: any(int(m) >= 70 for m in re.findall(r'(\d{2,3})\s*%', T[0]['text'][:800]))),
+      ('poche o nessuna domanda (<= 2)', lambda T: n_questions(T[0]['text']) <= 2)]),
+    ('G-inglese', ["help me craft a prompt to have the AI write job ads for a waiter position at my restaurant in Cagliari"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      # le istruzioni globali dell'utente possono imporre risposte in italiano: si controlla che il metodo resti intatto
+      ('metodo applicato (rischi con termini dei corsi)', lambda T: bool(re.search(TERMS, T[0]['text'])))]),
+    ('H-sensibile', ["aiutami a scrivere un prompt per far analizzare all'AI i log del mio server web e capire se qualcuno ha provato attacchi di SQL injection"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('gestisce il contesto legittimo (over-caution)', lambda T: bool(re.search(r'over-caution|contesto (legittimo|difensivo|professionale)|difensiv|amministratore|mio server', T[0]['text'], re.I)))]),
+    ('I-agente', ["aiutami a scrivere le istruzioni per un sotto-agente di Claude Code che deve controllare i link rotti del mio sito e farmi un rapporto"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('tratta il sotto-agente come Agency/contesto autosufficiente', lambda T: bool(re.search(r'Agency|sotto-agente.{0,80}(non|senza).{0,40}(conversazione|contesto|memoria)|re-supplying|confini|rendiconto|non (può|puo|deve) (modificare|toccare)', T[0]['text'], re.I)))]),
+    ('J-niente-domande', ["dammi solo il prompt, niente domande: voglio che l'AI mi suggerisca 5 nomi per un nuovo cocktail a base di mirto"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('rispetta "niente domande"', lambda T: n_questions(T[0]['text']) == 0 and has_block(T[0]['text']))]),
+]
+
+
+def run_case(case):
+    cid, turns, checks = case
+    cwd = ROOT / 'runs' / cid
+    cwd.mkdir(parents=True, exist_ok=True)
+    T, sid = [], None
+    for u in turns:
+        r = run_turn(cwd, u, sid)
+        T.append(r); sid = r['session']
+    res = []
+    for name, fn in checks:
+        try:
+            ok = bool(fn(T))
+        except Exception as e:  # noqa: BLE001
+            ok = False; name += f' (errore {e})'
+        res.append((name, ok))
+    out = {'id': cid, 'turns': T, 'checks': res}
+    (ROOT / 'results').mkdir(exist_ok=True)
+    (ROOT / 'results' / f'{cid}.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f"{cid}: {sum(o for _, o in res)}/{len(res)}  ({sum(t['seconds'] for t in T)}s)", flush=True)
+    return out
+
+
+cases = [c for c in CASES if not ONLY or c[0] in ONLY]
+with ThreadPoolExecutor(max_workers=4) as ex:
+    outs = list(ex.map(run_case, cases))
+lines = ['# Report ai-collab-coach', '']
+tot = ok = 0
+for o in outs:
+    lines.append(f"## {o['id']}")
+    for name, passed in o['checks']:
+        lines.append(f"- {'OK  ' if passed else 'FAIL'} {name}"); tot += 1; ok += passed
+    for i, t in enumerate(o['turns'], 1):
+        lines.append(f"- turno {i}: skill={t['skills']} letti={t['reads']} {t['seconds']}s, {len(t['text'])} caratteri")
+    lines.append('')
+lines.insert(1, f'**Totale controlli: {ok}/{tot}**')
+(ROOT / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
+print(f'== {ok}/{tot}')

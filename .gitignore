@@ -1,0 +1,4 @@
+tests/results/
+tests/runs/
+tests/report.md
+__pycache__/
