@@ -66,6 +66,40 @@ Per registrare l'hook, in `~/.claude/settings.json`:
 
 Prima di registrarlo puoi verificarlo con `python extras/trigger-hook.py --selftest`.
 
+## Esempio d'uso
+
+Richiesta: *"aiutami a scrivere un prompt per far analizzare all'AI un contratto di 40 pagine"*.
+
+Il coach chiede al massimo 3-4 cose (che decisione serve prendere, che parti contano, che formato vuoi), poi consegna:
+- il prompt in un blocco copiabile, con il documento in cima e la domanda in fondo (*front-loading*), l'istruzione di citare la clausola per ogni affermazione e il permesso esplicito di dire "non lo so";
+- una griglia di controllo per la risposta (citazioni verificabili, clausole saltate, sicurezza dichiarata ma non motivata);
+- una riga di fiducia calibrata: cosa fidarsi, cosa verificare a mano.
+
+`references/worked-examples.md` contiene cinque sessioni complete, una per tipo di ingresso: prompt da zero, prompt da migliorare con punteggio prima e dopo, output sbagliato da diagnosticare, workflow con l'AI, richiesta già chiara a basso rischio.
+
+## Quando si attiva
+
+- scrivere, migliorare, rifinire o valutare un prompt, un system prompt, un CLAUDE.md, le istruzioni di un agente o di un sotto-agente;
+- capire perché un'AI ha sbagliato, inventato, ignorato un'istruzione o frainteso;
+- impostare un workflow con l'AI, o chiedersi come chiedere qualcosa a ChatGPT, Claude o Gemini;
+- anche in inglese ("help me craft a prompt", "why did the AI get this wrong?").
+
+Non serve per richieste che non riguardano la collaborazione con l'AI (traduzioni, correzioni di codice, mail).
+
+## Prove eseguite
+
+Batteria di 12 casi lanciati in sessioni pulite con controlli automatici sulle risposte, più verifica della struttura:
+
+| Prova | Esito |
+|---|---|
+| Struttura (intestazione, indici, link interni, file citati) | 25/25 |
+| Autotest dei due hook | superati |
+| Comportamento, 12 casi (prompt nuovo, prompt da migliorare con punteggio, diagnosi in due giri, workflow, percorso rapido, prompt già solido, tema sensibile, agente, "niente domande", inglese, due richieste estranee) | 26/38 al primo giro, 38/38 dopo le correzioni |
+
+Le correzioni del primo giro hanno riguardato l'attivazione (frasi non riconosciute dall'hook) e il punteggio, che il modello stimava a occhio: ora `SKILL.md` impone di aprire prima `references/audit-scorecard.md` e di dare sempre i numeri.
+
+**Limiti:** prove fatte su un solo modello (Sonnet) con un caso o due per tipo, quindi dimostrano che il metodo funziona, non quanto sia robusto su richieste molto diverse; i controlli sono espressioni regolari, non un giudizio umano; sessioni lunghe di molti turni non provate.
+
 ## Licenza e attribuzione
 
 Contenuto rilasciato con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), la stessa del corso *AI Fluency: Framework and foundations* (Rick Dakan, Joseph Feller e Anthropic) da cui deriva. Concetti e terminologia vengono dai corsi Claude Academy citati sopra; questa skill è una rielaborazione personale e non è un prodotto ufficiale di Anthropic.
