@@ -12,6 +12,7 @@ ASK = re.compile(
     r"|system\s+prompt|istruzioni\s+(per|a|di)\s+(un\s+|il\s+|lo\s+|una\s+|mio\s+)?(agente|sotto-?agente|subagent|assistente|chatbot|bot|gpt\w*|modello|claude|chatgpt)"
     r"|prompt\W+(?:\w+\W+){0,3}(miglior\w*|efficac\w*|solid\w*)"
     r"|workflow\s+con\s+(l'|la\s+)?(ai|ia)"
+    r"|(team|squadra)\s+uomo-?agente|human-agent\s+team|multiplayer\s+(ai|agent)|agent\w*\s+(?:\w+\s+){0,3}(nel|per il|del)\s+(mio\s+)?(team|gruppo di lavoro|azienda|studio)"
     r"|(craft|write|improve|refine|fix)\w*\W+(?:\w+\W+){0,3}prompt"
     r"|why\s+did\s+(the\s+)?(ai|model|chatgpt|claude)\s+(get|make)", re.I)
 AI_NAMED = re.compile(r"\b(chatgpt|gpt-?\w*|claude|gemini|copilot|llm|l'ai|l'ia|un'ai|all'ai|all'ia|intelligenza artificiale|the ai|the model)\b", re.I)
@@ -44,7 +45,8 @@ def selftest():
            'ho chiesto a ChatGPT dei bandi e mi ha dato bandi che non esistono, perché ha sbagliato?',
            "imposta il workflow con l'AI", 'help me craft a prompt', 'why did the AI get this wrong?',
            "l'AI ha ignorato la clausola a pagina 23, perché?", 'scrivi le istruzioni per un sotto-agente',
-           'dammi solo il prompt per 5 nomi di cocktail', 'scrivimi il system prompt del chatbot']
+           'dammi solo il prompt per 5 nomi di cocktail', 'scrivimi il system prompt del chatbot',
+           "voglio inserire un agente AI nel mio team di 5 persone", 'how do we build a human-agent team?']
     no = ['traduci in inglese: buongiorno', 'scrivi una funzione che somma due numeri',
           'il prompt dei comandi di Windows non si apre', '/ai-collab-coach migliora questo prompt',
           "il cliente ha sbagliato l'ordine, scrivigli una mail"]

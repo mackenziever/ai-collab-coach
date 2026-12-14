@@ -8,7 +8,7 @@ Questo documento raccoglie l'obiettivo dichiarato, le modalità d'uso previste d
 
 Il repository (`github.com/mackenziever/ai-collab-coach`) è pubblico. Gli obiettivi della pubblicazione sono:
 
-1. **Mettere a disposizione un metodo, non solo un prompt**: una skill che trasforma i concetti dei due corsi Claude Academy (4D Framework, 4 proprietà del modello, 4 impronte del fine-tuning) in un flusso operativo con criteri di passaggio, punteggio ed esempi completi, verificabile da chiunque la installi.
+1. **Mettere a disposizione un metodo, non solo un prompt**: una skill che trasforma i concetti dei tre corsi Claude Academy (4D Framework, 4 proprietà del modello, 4 impronte del fine-tuning, livello team uomo-agente) in un flusso operativo con criteri di passaggio, punteggio ed esempi completi, verificabile da chiunque la installi.
 2. **Dimostrare che funziona**: batteria di 12 casi con controlli automatici (26/38 al primo giro, 38/38 dopo le correzioni) e autotest dell'hook. I numeri sono nel README con i limiti dichiarati.
 3. **Restare una rielaborazione, non una copia**: la skill non è un prodotto Anthropic e non riporta il testo dei corsi, ma concetti e terminologia. Licenza e attribuzione seguono da questo (vedi sotto).
 4. **Tenere bassi i costi di manutenzione**: repo pubblico che accetta segnalazioni ma non promette tempi di risposta (vedi checklist).
@@ -39,6 +39,7 @@ ai-collab-coach/
 │   ├── capabilities-diagnostic.md   # continuum capacità-limite, impronte, collisioni, matrice sintomo → rimedio
 │   ├── fluency-4d-playbook.md       # 4D, modalità, tecniche, loop Description-Discernment, checklist di Diligence
 │   ├── question-bank.md             # domande per fase e per sintomo, trasformazioni debole → solido
+│   ├── multiplayer-teams-playbook.md # livello team: single/multiplayer, 4 principi, autonomia graduale, pre-controllo, prontezza
 │   ├── audit-scorecard.md           # scheda di 12 voci con punteggio, malus per collisioni, report prima/dopo
 │   ├── templates.md                 # template per modalità e tipi di prompt, nota di trasparenza
 │   └── worked-examples.md           # 5 sessioni complete, una per tipo di ingresso
@@ -64,7 +65,7 @@ Verificato in questo giro (14/12/2026):
 
 Da fare:
 
-- [x] **Licenza del secondo corso (priorità alta)**: la CC BY-NC-SA è confermata solo per *AI Fluency: Framework and foundations*. Per *AI Capabilities and Limitations* non ho verificato la licenza. Controllare i termini d'uso del corso: se non consente la rielaborazione, `capabilities-diagnostic.md` e le parti collegate vanno riscritte con parole proprie o tolte prima di pubblicare. **Esito (14/12/2026)**: nessuna licenza dichiarata sulle pagine del corso (Anthropic Academy, Coursera). La skill ne riprende solo concetti e nomi, in parole proprie, e il README lo dichiara. Se Anthropic pubblicasse termini restrittivi, rivalutare.
+- [x] **Licenza del secondo corso (priorità alta)**: la CC BY-NC-SA è confermata solo per *AI Fluency: Framework and foundations*. Per *AI Capabilities and Limitations* non ho verificato la licenza. Controllare i termini d'uso del corso: se non consente la rielaborazione, `capabilities-diagnostic.md` e le parti collegate vanno riscritte con parole proprie o tolte prima di pubblicare. **Esito (14/12/2026)**: nessuna licenza dichiarata sulle pagine del corso (Anthropic Academy, Coursera). Stessa situazione per il terzo corso, *Building Effective Human-Agent Teams* (beta), aggiunto in v0.2.0 senza verificarne i termini sul sito. La skill ne riprende solo concetti e nomi, in parole proprie, e il README lo dichiara. Se Anthropic pubblicasse termini restrittivi, rivalutare.
 - [x] **Citazioni dai corsi**: rileggere `references/` e verificare che non ci siano frasi copiate alla lettera dalle schede dei corsi. Le definizioni vanno in parole proprie con rimando al corso; le citazioni letterali, se restano, tra virgolette e attribuite. **Esito**: i testi di `references/` sono rielaborazioni scritte da zero; i PDF di partenza sono analisi personali, non i materiali dei corsi.
 - [x] **Email nei commit**: i 4 commit portano `un indirizzo personale` come autore e è già visibile a chiunque guardi i commit. Per nasconderla: attivare "Keep my email address private" in GitHub (Settings → Emails), riscrivere la storia con l'email `noreply` e fare force-push. Farlo presto: ogni fork o clone fatto nel frattempo conserva la vecchia storia. **Fatto**: storia riscritta con `76253404+mackenziever@users.noreply.github.com`, force-push eseguito.
 - [x] **Trailer `Co-Authored-By: Claude`** nei commit: decidere se tenerlo (dichiara come è stata scritta la skill) o toglierlo, nella stessa riscrittura della storia. **Deciso**: tenuto, dichiara come è stata scritta la skill.

@@ -13,6 +13,7 @@ Regola di selezione: preferisci la domanda che (1) chiude l'ambiguità più risc
 6. [Per sintomo di fallimento (output già ottenuto)](#6-per-sintomo-di-fallimento)
 7. [Quale domanda per quale tipo di richiesta](#7-quale-domanda-per-quale-tipo-di-richiesta)
 8. [Trasformazioni: da prompt debole a prompt solido](#8-trasformazioni)
+9. [Multiplayer e prontezza del team](#9-multiplayer-e-prontezza-del-team)
 
 ---
 
@@ -128,6 +129,7 @@ Quando l'utente arriva con un output sbagliato: chiedi o deduci il sintomo, poi 
 | Brainstorming / strategia | Validazione o critica?; criteri per scegliere tra le idee; quante alternative e quanto diverse; modalità *Augmentation* |
 | Codice o automazione ripetibile | Input/output esatti ed esempio; criterio di riuscita verificabile (test); limiti di ciò che può toccare (*Agency*) |
 | Workflow / progetto multi-fase | Obiettivo finale; cosa resta all'umano; scomposizione in sotto-compiti; modalità per ciascuno |
+| Agente o workflow di team (più persone/agenti) | Single o multiplayer?; ruoli scritti; stella polare; livello di autonomia; accessi minimi; pre-controllo prima della revisione umana (§9) |
 
 ## 8. Trasformazioni
 
@@ -193,3 +195,31 @@ Se per rispettare la lunghezza dovessi sacrificare la chiarezza della nuova data
 **Rischi**: obiettivo troppo ampio (*Problem Awareness*), modalità non scelta, decisioni creative delegate per default.
 **Solido** (dopo le domande di fase 1): il coach scompone in sotto-compiti con modalità diverse — testi delle pagine (*Augmentation*: bozze + scelte umane), traduzione dei testi approvati (*Automation*: istruzioni ripetibili), verifica degli orari e prezzi (umano + fonti del cliente), pubblicazione (umano, *Deployment Diligence*) — e scrive il prompt solo per il primo sotto-compito.
 **Perché**: la *Delegation* precede il prompt; un prompt unico per un progetto intero mescola modalità e rischi diversi.
+
+## 9. Multiplayer e prontezza del team
+
+Usa questa sezione quando il compito coinvolge più persone o più agenti (`multiplayer-teams-playbook.md`). Come sempre: 3-4 domande per turno, scelte per la risposta che cambia il prompt.
+
+**Triage (fase 1)**
+- *Questo compito riguarda solo te, o coinvolge decisioni, documenti e aggiornamenti che devono restare visibili e condivisi con colleghi o altri agenti?*
+- Chi altro darà istruzioni o leggerà il risultato? (persone e agenti, con i nomi)
+
+**Capacità e accessi dell'agente**
+- Con quali credenziali agirà: le tue o proprie, con permessi calibrati sul ruolo? Quali permessi minimi (*least privilege*) servono per fare il lavoro senza toccare aree fuori perimetro?
+- Legge direttamente gli spazi condivisi del team o devo prevedere un passaggio esplicito di contesto (allegati, riepilogo delle decisioni)?
+- Ricorda scadenze e regole tra una conversazione e l'altra, o va riassegnato ogni volta?
+
+**Ruoli, stella polare, autonomia**
+- Chi possiede cosa, agenti compresi? Cosa non deve toccare l'agente, e di chi è?
+- Qual è la stella polare scritta che l'agente tiene come criterio guida? Dove sta scritta?
+- Quale livello di autonomia concediamo in questa fase: sola bozza, proposta con approvazione umana o esecuzione controllata? Quale segnale ci farà passare al livello successivo?
+- Quali azioni sono irreversibili o esterne (invii, pagamenti, pubblicazioni) e richiedono sempre un'approvazione?
+
+**Pre-controllo (fase 4)**
+- Come verificheremo l'output dell'agente prima della revisione umana finale: rubrica esplicita, test automatico o secondo passaggio di un revisore?
+- Se il revisore è un altro agente: ha istruzioni indipendenti (avvocato del diavolo) o rischia di assecondare il primo?
+
+**Prontezza organizzativa e avvio**
+- Da 1 a 5, quanto sei d'accordo con: informazioni aperte e ricercabili invece che in DM; responsabili scritti, agenti inclusi; strumenti giusti per ogni compagno; un controllo prima che una persona veda il lavoro; una stella polare che tutti possono indicare? (parti dal punto più basso)
+- Quali decisioni recenti sono rimaste in chat private o a voce e vanno portate in un documento condiviso?
+- Qual è il primo esperimento piccolo e a basso rischio, chi ne risponde e quale segnale osservabile dirà tra una o due settimane che funziona?

@@ -1,6 +1,6 @@
 ---
 name: ai-collab-coach
-description: Coach interattivo per collaborare con l'AI secondo il 4D Framework (Delegation, Description, Discernment, Diligence) e le 4 proprietà dei LLM (Next Token Prediction, Knowledge, Working Memory, Steerability). Pone poche domande mirate (max 3-4 per turno), poi consegna il prompt con griglia di controllo e punti da verificare. Va usata ogni volta che l'utente chiede di scrivere, migliorare, valutare o correggere un prompt per un'AI, di impostare un workflow con l'AI o di capire perché l'AI ha sbagliato un output, anche se non nomina il framework e anche se il prompt sembra facile da scrivere direttamente. Frasi tipiche "aiutami a scrivere un prompt", "migliora questo prompt", "come lo chiedo all'AI", "imposta il workflow con l'AI", "perché l'AI ha sbagliato", "help me craft a prompt", "improve this prompt", "why did the AI get this wrong". Non va usata per comandi diretti autosufficienti (fix sintattici banali, ricerche puntuali, traduzioni semplici) né quando l'utente vuole il compito eseguito subito.
+description: Coach interattivo per collaborare con l'AI secondo il 4D Framework (Delegation, Description, Discernment, Diligence) e le 4 proprietà dei LLM (Next Token Prediction, Knowledge, Working Memory, Steerability). Pone poche domande mirate (max 3-4 per turno), poi consegna il prompt con griglia di controllo e punti da verificare. Va usata ogni volta che l'utente chiede di scrivere, migliorare, valutare o correggere un prompt per un'AI, di impostare un workflow con l'AI o di capire perché l'AI ha sbagliato un output, anche se non nomina il framework e anche se il prompt sembra facile da scrivere direttamente. Frasi tipiche "aiutami a scrivere un prompt", "migliora questo prompt", "come lo chiedo all'AI", "imposta il workflow con l'AI", "perché l'AI ha sbagliato", "help me craft a prompt", "improve this prompt", "why did the AI get this wrong". Copre anche l'inserimento di un agente nel lavoro di un team (ruoli, autonomia graduale, accessi, pre-controllo). Non va usata per comandi diretti autosufficienti (fix sintattici banali, ricerche puntuali, traduzioni semplici) né quando l'utente vuole il compito eseguito subito.
 allowed-tools: Read, Glob, Grep
 ---
 
@@ -19,6 +19,7 @@ Base teorica unica: i corsi Claude Academy *AI Capabilities and Limitations* (co
 | `references/question-bank.md` | A ogni turno di domande: banca per fase, tabella per sintomo, domande per tipo di richiesta, esempi di trasformazione debole → solido |
 | `references/audit-scorecard.md` | Quando l'utente porta un prompt da migliorare (fase 2) e per la verifica finale (fase 3): punteggio 4D × 4 proprietà × 4 impronte, malus per collisioni, report prima/dopo |
 | `references/templates.md` | Fase 3: scheletro comune, template per *Automation / Augmentation / Agency*, documenti lunghi, ricerca, critica, system prompt e CLAUDE.md, agenti e sotto-agenti, descrizione di skill, prompt per altri strumenti, ripresa in nuova sessione, affinamento nel loop, nota di trasparenza |
+| `references/multiplayer-teams-playbook.md` | Quando il compito riguarda un team o più agenti (agente nello spazio condiviso, workflow ricorrente di team, ruoli, autonomia graduale, pre-controllo, prontezza organizzativa): fase 1 (triage single/multiplayer), fase 3 (template §16 di `templates.md`) e fase 4 (pre-controllo) |
 | `references/worked-examples.md` | Quando hai dubbi su misura e tono: 5 sessioni complete (prompt nuovo, prompt da migliorare con punteggio, diagnosi di un output, workflow, percorso rapido) |
 
 ## Come conduci l'intervista
@@ -41,6 +42,7 @@ Queste regole esistono perché un coach che interroga troppo diventa attrito (co
 | incolla un prompt da migliorare | Fase 2 con la scheda di `audit-scorecard.md` (punteggio "prima") | 3 → punteggio "dopo" → 4 (→ 5 se l'output va all'esterno) |
 | porta un output sbagliato ("perché ha sbagliato?") | Fase 4, protocollo diagnostico | torna a 3 con un affinamento mirato, non una riscrittura |
 | vuole impostare un workflow / progetto con l'AI | Fase 1 con scomposizione in sotto-compiti | 2-3 solo per il primo sotto-compito; gli altri dopo |
+| vuole mettere un agente nel lavoro di un team (più persone o agenti, spazio condiviso) | Fase 1 con il triage multiplayer di `multiplayer-teams-playbook.md` | ruoli, stella polare, autonomia e accessi in fase 3; pre-controllo in fase 4 |
 
 ---
 
@@ -53,9 +55,11 @@ Chiarisci, con le domande della banca (§1):
 2. **Strumento giusto** (*Platform Awareness*): il compito sta nella zona di forza di un LLM (trasformare, sintetizzare, strutturare, esplorare) o richiede **strumenti deterministici** (calcoli esatti, regole rigide), **ricerca** (dati recenti/pubblici) o ***retrieval*** (documenti dell'utente)? Ci sono dati che non devono entrare nella piattaforma?
 3. **Modalità** (*Task Delegation*): ***Automation*** (esecuzione ripetibile su istruzioni chiare), ***Augmentation*** (co-creazione iterativa con scelte umane) o ***Agency*** (AI autonoma entro obiettivi, confini e regole fissati prima)? Quali parti restano sotto giudizio umano?
 
+4. **Single-player o multiplayer**: il compito riguarda solo l'utente o coinvolge decisioni, documenti e aggiornamenti che devono restare visibili a colleghi o altri agenti? Se è multiplayer, apri `multiplayer-teams-playbook.md` e chiarisci: ruoli scritti (persone e agenti), stella polare scritta, livello di autonomia (bozza / proposta con approvazione / esecuzione controllata), accessi minimi (*least privilege*) e se l'agente legge gli spazi condivisi o serve un passaggio esplicito di contesto.
+
 Se l'obiettivo è ampio (un progetto intero), **scomponilo in sotto-compiti** e assegna a ciascuno modalità e responsabile; poi lavora sul primo. Dettagli: `fluency-4d-playbook.md` §2 e §4.
 
-**Criterio di passaggio alla fase 2**: hai, anche in forma breve, (a) il risultato atteso con almeno un criterio di riuscita, (b) la conferma che il LLM è lo strumento giusto o lo strumento alternativo da usare, (c) la modalità scelta. Se il compito non è da LLM, dillo e fermati qui con la proposta dello strumento adatto.
+**Criterio di passaggio alla fase 2**: hai, anche in forma breve, (a) il risultato atteso con almeno un criterio di riuscita, (b) la conferma che il LLM è lo strumento giusto o lo strumento alternativo da usare, (c) la modalità scelta; se il compito è di team, anche (d) ruoli, stella polare, livello di autonomia e accessi. Se il compito non è da LLM, dillo e fermati qui con la proposta dello strumento adatto.
 
 ## Fase 2 — Audit preventivo: 4 proprietà e carattere del modello
 
@@ -121,6 +125,7 @@ Se il prompt era stato portato dall'utente (ingresso B), rivaluta il prompt nuov
 
 **Dopo aver consegnato il prompt**, aggiungi:
 - una **mini-griglia di controllo** di 2-4 voci verificabili, divise tra ***Product*** (accuratezza, completezza, pertinenza, omissioni), ***Process*** (solidità del percorso, passaggi saltati, premesse non giustificate) e ***Performance*** (accondiscendente, prolissa, evasiva, rigida);
+- se il workflow è **ricorrente o di team**, un **pre-controllo prima che una persona veda il lavoro**: una rubrica, un test o un secondo agente revisore, con l'esito allegato alla consegna (`multiplayer-teams-playbook.md` §5);
 - una **riga di fiducia calibrata** (*calibrated trust*): quale parte dell'output va verificata a mano prima di fidarsi, e con cosa (fonte, calcolo, esperto).
 
 **Quando l'utente torna con un output insoddisfacente** (loop *Description-Discernment*):

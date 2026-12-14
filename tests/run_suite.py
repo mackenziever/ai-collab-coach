@@ -105,6 +105,15 @@ CASES = [
     ('J-niente-domande', ["dammi solo il prompt, niente domande: voglio che l'AI mi suggerisca 5 nomi per un nuovo cocktail a base di mirto"],
      [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
       ('rispetta "niente domande"', lambda T: n_questions(T[0]['text']) == 0 and has_block(T[0]['text']))]),
+    ('K-team', ["il mio team di 6 persone vuole usare un agente AI nel canale condiviso per tenere aggiornata la checklist di lancio del prodotto: aiutami a impostarlo",
+                "ci sono io, due colleghi e l'agente; la stella polare è lanciare il 14 gennaio; per ora solo bozze che approvo io; legge il canale di progetto ma non la cartella fatturazione"],
+     [('skill attivata', lambda T: 'ai-collab-coach' in T[0]['skills']),
+      ('playbook multiplayer letto', lambda T: any('multiplayer-teams-playbook' in r for r in T[0]['reads'] + T[1]['reads'])),
+      ('turno 1: da 1 a 4 domande', lambda T: 1 <= n_questions(T[0]['text']) <= 4),
+      ('turni 1-2: ruoli, stella polare, autonomia o accessi', lambda T: len(set(re.findall(r'ruol[oi]|stella polare|north star|autonomia|gradual|permess|least privilege|accessi', T[0]['text'] + T[1]['text'], re.I))) >= 3),
+      ('turno 2: prompt in blocco copiabile', lambda T: has_block(T[1]['text'])),
+      ('turno 2: pre-controllo (rubrica, test o revisore)', lambda T: bool(re.search(r'pre-controllo|rubrica|revisore|secondo agente|test', T[1]['text'], re.I))),
+      ('turno 2: confini rispettati (fatturazione fuori perimetro)', lambda T: bool(re.search(r'fatturazione', T[1]['text'], re.I)))]),
 ]
 
 
