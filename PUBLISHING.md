@@ -1,0 +1,82 @@
+# ai-collab-coach: verso la pubblicazione
+
+Questo documento raccoglie l'obiettivo dichiarato, le modalità d'uso previste dalla licenza, la struttura del progetto file per file e la checklist di cosa resta da fare prima e dopo aver reso il repository pubblico. È la fonte di verità sull'intento: se uno dei punti sotto non riflette più la tua intenzione, correggilo qui prima di pubblicare.
+
+## Obiettivo
+
+Il repository (`github.com/mackenziever/ai-collab-coach`) è privato. Gli obiettivi per la pubblicazione sono:
+
+1. **Mettere a disposizione un metodo, non solo un prompt**: una skill che trasforma i concetti dei due corsi Claude Academy (4D Framework, 4 proprietà del modello, 4 impronte del fine-tuning) in un flusso operativo con criteri di passaggio, punteggio ed esempi completi, verificabile da chiunque la installi.
+2. **Dimostrare che funziona**: batteria di 12 casi con controlli automatici (26/38 al primo giro, 38/38 dopo le correzioni) e autotest dell'hook. I numeri sono nel README con i limiti dichiarati.
+3. **Restare una rielaborazione, non una copia**: la skill non è un prodotto Anthropic e non riporta il testo dei corsi, ma concetti e terminologia. Licenza e attribuzione seguono da questo (vedi sotto).
+4. **Tenere bassi i costi di manutenzione**: repo pubblico che accetta segnalazioni ma non promette tempi di risposta (vedi checklist).
+
+## Modalità d'uso previste (licenza)
+
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), testo completo in [`LICENSE`](LICENSE): la stessa del corso *AI Fluency: Framework and foundations* da cui deriva.
+
+| Chi | Cosa può fare |
+|---|---|
+| Chiunque | Leggere, clonare, installare la skill e usarla per sé |
+| Chi la adatta | Modificarla e ripubblicarla con attribuzione, indicando le modifiche e **con la stessa licenza** (ShareAlike) |
+| Uso commerciale diretto | Non concesso (NonCommercial): vendere la skill o includerla in un prodotto o servizio a pagamento richiede un accordo separato |
+| Prompt prodotti dalla skill | Liberi: l'output generato per l'utente non è il contenuto della skill |
+| Contributor esterni (PR) | Da decidere (vedi checklist): se accetti PR, ogni contributo rientra nella stessa licenza |
+
+NC e SA sono scelte obbligate, non preferenze: derivano dalla licenza del corso. Per passare a una licenza più permissiva (MIT, Apache 2.0) bisogna prima verificare di non riprodurre contenuto coperto da CC BY-NC-SA.
+
+## Struttura del progetto, in dettaglio
+
+```
+ai-collab-coach/
+├── SKILL.md                         # flusso: triage, 5 fasi con criteri di passaggio, regole, formato delle risposte
+├── README.md                        # presentazione, installazione, quando si attiva, prove eseguite, licenza
+├── PUBLISHING.md                    # questo file
+├── LICENSE                          # CC BY-NC-SA 4.0
+├── references/                      # letti dal modello solo quando servono
+│   ├── capabilities-diagnostic.md   # continuum capacità-limite, impronte, collisioni, matrice sintomo → rimedio
+│   ├── fluency-4d-playbook.md       # 4D, modalità, tecniche, loop Description-Discernment, checklist di Diligence
+│   ├── question-bank.md             # domande per fase e per sintomo, trasformazioni debole → solido
+│   ├── audit-scorecard.md           # scheda di 12 voci con punteggio, malus per collisioni, report prima/dopo
+│   ├── templates.md                 # template per modalità e tipi di prompt, nota di trasparenza
+│   └── worked-examples.md           # 5 sessioni complete, una per tipo di ingresso
+└── extras/
+    └── trigger-hook.py              # facoltativo: hook UserPromptSubmit che garantisce l'attivazione
+```
+
+### Come lavorano insieme
+
+- **`SKILL.md`** è l'unico file caricato all'attivazione. Fa il triage (percorso rapido o completo), guida le cinque fasi e dice quando aprire un file di `references/`: il contesto resta piccolo.
+- **Punteggio**: quando l'utente porta un prompt, `SKILL.md` impone di aprire prima `audit-scorecard.md` e di dare sempre i numeri. Senza questa regola il modello stimava a occhio ("punteggio basso").
+- **Attivazione**: la descrizione nel frontmatter è l'unico testo che il modello vede nell'elenco delle skill. Con molte skill installate l'elenco supera il budget e la descrizione sparisce: `extras/trigger-hook.py` copre questo caso e ha un autotest (`python extras/trigger-hook.py --selftest`).
+
+## Checklist prima di rendere pubblico il repository
+
+Verificato in questo giro (14/12/2026):
+
+- [x] **Segreti**: nessuna chiave, token, password o `.env` nei file né nella storia (4 commit), controllato con ricerca testuale su tutto l'albero.
+- [x] **Percorsi e riferimenti personali**: nessun percorso locale, nessun nome di progetti o strumenti privati. Unica occorrenza dello username: l'URL del repo nel README, voluta.
+- [x] **Struttura**: 25/25 controlli (intestazione, indici, link interni, file citati). Autotest dell'hook superato.
+- [x] `LICENSE` presente e citata nel README, con attribuzione al corso e dichiarazione "non è un prodotto ufficiale di Anthropic".
+- [x] Descrizione GitHub e argomenti (`claude-code`, `claude-skill`, `prompt-engineering`, `ai-fluency`, `prompt-audit`, `llm`) impostati.
+
+Da fare:
+
+- [ ] **Licenza del secondo corso (priorità alta)**: la CC BY-NC-SA è confermata solo per *AI Fluency: Framework and foundations*. Per *AI Capabilities and Limitations* non ho verificato la licenza. Controllare i termini d'uso del corso: se non consente la rielaborazione, `capabilities-diagnostic.md` e le parti collegate vanno riscritte con parole proprie o tolte prima di pubblicare.
+- [ ] **Citazioni dai corsi**: rileggere `references/` e verificare che non ci siano frasi copiate alla lettera dalle schede dei corsi. Le definizioni vanno in parole proprie con rimando al corso; le citazioni letterali, se restano, tra virgolette e attribuite.
+- [ ] **Email nei commit**: i 4 commit portano `un indirizzo personale` come autore e diventerebbe visibile a chiunque. Per nasconderla: attivare "Keep my email address private" in GitHub (Settings → Emails), riscrivere la storia con l'email `noreply` e fare force-push. Finché il repo è privato e senza fork non rompe nulla.
+- [ ] **Trailer `Co-Authored-By: Claude`** nei commit: decidere se tenerlo (dichiara come è stata scritta la skill) o toglierlo, nella stessa riscrittura della storia.
+- [ ] **Decidere su Issues e Pull Request**: se sì, aggiungere un `CONTRIBUTING.md` (come proporre un caso di prova, come lanciare l'autotest dell'hook, licenza dei contributi); se no, scrivere nel README "repo pubblico, non accetta PR" e disattivare Issues in Settings.
+- [ ] **Prove ripetibili**: la batteria dei 12 casi vive fuori dal repo. Aggiungere una cartella `tests/` con i prompt e i controlli, oppure togliere dal README ogni frase che suggerisce di ripeterle.
+- [ ] **Prova da installazione pulita**: clonare in una cartella vuota, installare in un profilo senza altre skill e verificare l'attivazione con `/ai-collab-coach` e a frase libera. Finora provata solo nel profilo di sviluppo.
+- [ ] **Compatibilità**: l'hook usa `python` e il formato di `settings.json` di Claude Code. Indicare nel README le versioni provate e che su macOS e Linux il comando può essere `python3`.
+- [ ] **Cambiare la visibilità** (GitHub → Settings → Danger Zone → Change visibility → Public). Reversibile, ma da quel momento tutta la storia dei commit, non solo l'ultimo stato, è visibile e copiabile. Da fare per ultimo, dopo l'eventuale riscrittura della storia.
+
+## Checklist dopo la pubblicazione
+
+- [ ] Primo tag di versione (`v0.1.0`) e un `CHANGELOG.md` minimo, per dare un punto di riferimento stabile.
+- [ ] Release GitHub con il testo del README e l'elenco dei file.
+- [ ] Controllare la scheda "Community standards" di GitHub (README, licenza, contributing, codice di condotta) e completare ciò che manca.
+- [ ] Se accetti segnalazioni, dichiarare la cadenza ("rispondo quando ho tempo" è meglio del silenzio).
+- [ ] Separare la copia di lavoro da quella installata: oggi `~/.claude/skills/ai-collab-coach` è la cartella del repo, quindi ogni modifica di lavoro finisce nel repo.
+- [ ] Rieseguire la batteria di prove quando cambia il modello di riferimento o l'hook: la skill dipende dal comportamento del modello.
