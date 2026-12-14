@@ -1,10 +1,12 @@
-# ai-collab-coach: verso la pubblicazione
+# ai-collab-coach: pubblicazione
+
+**Stato (14/12/2026): il repository è pubblico.** Le voci "da fare" sotto non sono più preliminari: vanno chiuse il prima possibile, perché storia dei commit, email e testo sono già visibili a chiunque.
 
 Questo documento raccoglie l'obiettivo dichiarato, le modalità d'uso previste dalla licenza, la struttura del progetto file per file e la checklist di cosa resta da fare prima e dopo aver reso il repository pubblico. È la fonte di verità sull'intento: se uno dei punti sotto non riflette più la tua intenzione, correggilo qui prima di pubblicare.
 
 ## Obiettivo
 
-Il repository (`github.com/mackenziever/ai-collab-coach`) è privato. Gli obiettivi per la pubblicazione sono:
+Il repository (`github.com/mackenziever/ai-collab-coach`) è pubblico. Gli obiettivi della pubblicazione sono:
 
 1. **Mettere a disposizione un metodo, non solo un prompt**: una skill che trasforma i concetti dei due corsi Claude Academy (4D Framework, 4 proprietà del modello, 4 impronte del fine-tuning) in un flusso operativo con criteri di passaggio, punteggio ed esempi completi, verificabile da chiunque la installi.
 2. **Dimostrare che funziona**: batteria di 12 casi con controlli automatici (26/38 al primo giro, 38/38 dopo le correzioni) e autotest dell'hook. I numeri sono nel README con i limiti dichiarati.
@@ -50,7 +52,7 @@ ai-collab-coach/
 - **Punteggio**: quando l'utente porta un prompt, `SKILL.md` impone di aprire prima `audit-scorecard.md` e di dare sempre i numeri. Senza questa regola il modello stimava a occhio ("punteggio basso").
 - **Attivazione**: la descrizione nel frontmatter è l'unico testo che il modello vede nell'elenco delle skill. Con molte skill installate l'elenco supera il budget e la descrizione sparisce: `extras/trigger-hook.py` copre questo caso e ha un autotest (`python extras/trigger-hook.py --selftest`).
 
-## Checklist prima di rendere pubblico il repository
+## Checklist di pubblicazione (da chiudere ora che il repo è pubblico)
 
 Verificato in questo giro (14/12/2026):
 
@@ -64,13 +66,13 @@ Da fare:
 
 - [ ] **Licenza del secondo corso (priorità alta)**: la CC BY-NC-SA è confermata solo per *AI Fluency: Framework and foundations*. Per *AI Capabilities and Limitations* non ho verificato la licenza. Controllare i termini d'uso del corso: se non consente la rielaborazione, `capabilities-diagnostic.md` e le parti collegate vanno riscritte con parole proprie o tolte prima di pubblicare.
 - [ ] **Citazioni dai corsi**: rileggere `references/` e verificare che non ci siano frasi copiate alla lettera dalle schede dei corsi. Le definizioni vanno in parole proprie con rimando al corso; le citazioni letterali, se restano, tra virgolette e attribuite.
-- [ ] **Email nei commit**: i 4 commit portano `un indirizzo personale` come autore e diventerebbe visibile a chiunque. Per nasconderla: attivare "Keep my email address private" in GitHub (Settings → Emails), riscrivere la storia con l'email `noreply` e fare force-push. Finché il repo è privato e senza fork non rompe nulla.
+- [ ] **Email nei commit**: i 4 commit portano `un indirizzo personale` come autore e è già visibile a chiunque guardi i commit. Per nasconderla: attivare "Keep my email address private" in GitHub (Settings → Emails), riscrivere la storia con l'email `noreply` e fare force-push. Farlo presto: ogni fork o clone fatto nel frattempo conserva la vecchia storia.
 - [ ] **Trailer `Co-Authored-By: Claude`** nei commit: decidere se tenerlo (dichiara come è stata scritta la skill) o toglierlo, nella stessa riscrittura della storia.
 - [ ] **Decidere su Issues e Pull Request**: se sì, aggiungere un `CONTRIBUTING.md` (come proporre un caso di prova, come lanciare l'autotest dell'hook, licenza dei contributi); se no, scrivere nel README "repo pubblico, non accetta PR" e disattivare Issues in Settings.
 - [ ] **Prove ripetibili**: la batteria dei 12 casi vive fuori dal repo. Aggiungere una cartella `tests/` con i prompt e i controlli, oppure togliere dal README ogni frase che suggerisce di ripeterle.
 - [ ] **Prova da installazione pulita**: clonare in una cartella vuota, installare in un profilo senza altre skill e verificare l'attivazione con `/ai-collab-coach` e a frase libera. Finora provata solo nel profilo di sviluppo.
 - [ ] **Compatibilità**: l'hook usa `python` e il formato di `settings.json` di Claude Code. Indicare nel README le versioni provate e che su macOS e Linux il comando può essere `python3`.
-- [ ] **Cambiare la visibilità** (GitHub → Settings → Danger Zone → Change visibility → Public). Reversibile, ma da quel momento tutta la storia dei commit, non solo l'ultimo stato, è visibile e copiabile. Da fare per ultimo, dopo l'eventuale riscrittura della storia.
+- [x] **Visibilità**: cambiata in pubblico. Da quel momento tutta la storia dei commit, non solo l'ultimo stato, è visibile e copiabile; se la licenza del secondo corso risultasse incompatibile, si può tornare privato (Settings → Danger Zone) mentre si corregge.
 
 ## Checklist dopo la pubblicazione
 
