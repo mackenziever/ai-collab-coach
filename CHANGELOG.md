@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 (16/12/2026)
+
+Motore di rielaborazione universale: da qualsiasi input grezzo o informale a un prompt pronto al primo tentativo (adattamenti selettivi da `nidhinjs/prompt-master`, licenza MIT, integrati nel metodo 4D).
+
+- Nuovo `references/rewrite-and-preflight.md`: estrazione silenziosa su 9 dimensioni (inclusi tentativi già provati e falliti), scansione silenziosa e auto-fix dei pattern che bruciano token (Task, Context, Format, Scope, Reasoning, Agentic, *Split* automatico e divieto di tecniche simulate `MoE`/`ToT`/`GoT`/`USC` o CoT nascosto), e Gate pre-consegna in 6 punti (*front-loading* primo 30%, `DEVE`/`MAI`, zero segreti, efficienza token, *First-Try Check*).
+- `references/target-tool-routing.md`: aggiunte §6 famiglie frontier generaliste (`Claude`, `GPT/ChatGPT`, `Gemini/Antigravity`, `Grok`, `MiniMax`) e §7 ricerca/orchestrazione e agenti browser (`Perplexity`, `Manus`, `Comet`, `Atlas`, `Claude in Chrome`), più rimando ai template §4 e §18.
+- `references/templates.md`: aggiunti `§18 *File-Scope* per IDE e agenti di codice`, `§19 *Auditable Reasoning*` e `§20 *Memory Block* e *Few-Shot XML Lock*`.
+- `SKILL.md`, hook (`extras/trigger-hook.py` e hook globale) e `tests/run_suite.py`: nuovo triage di rielaborazione universale, trigger IT/EN (`rielabor*`, `riformul*`, `trasform* ... prompt`, `rewrite`, `reword`, `polish`, `turn ... into ... prompt`) e 19° caso `Q-rewrite-grezzo` (75 controlli totali).
+
 ## 0.4.1 (16/12/2026)
 
 Hardening, linter deterministico a zero token e ancoraggio automatico al codebase.

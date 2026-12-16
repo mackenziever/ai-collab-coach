@@ -2,12 +2,13 @@
 
 `ai-collab-coach` is licensed under **CC BY-NC-SA 4.0** (see `LICENSE`).
 
-The selective tool-routing conventions, *Prompt Decompiler* structure, diagnostic failure patterns, *Model Recency Gate*, *Credential Safety*, *Input Sanitization*, and *Agentic Output Warning* in:
+The selective tool-routing conventions, *Prompt Decompiler* structure, diagnostic failure patterns, *Model Recency Gate*, *Credential Safety*, *Input Sanitization*, *Agentic Output Warning*, 9-dimension silent extraction, pre-flight token patterns, and 6-point pre-delivery gate in:
+- `references/rewrite-and-preflight.md`
 - `references/target-tool-routing.md`
-- `references/templates.md` (§4 additions, §11 pointer, §17)
+- `references/templates.md` (§4 additions, §11 pointer, §17, §18–§20)
 - `references/capabilities-diagnostic.md` (*Context rot* and symptom matrix additions)
 - `references/question-bank.md` (tool-routing and decompiler rows)
-- `SKILL.md` (security hygiene & external tool triage)
+- `SKILL.md` (security hygiene, universal rewrite triage & external tool triage)
 
 include selective adaptations (translated and integrated into the 4D Framework) from **`nidhinjs/prompt-master`** (`https://github.com/nidhinjs/prompt-master`), used under the **MIT License**:
 

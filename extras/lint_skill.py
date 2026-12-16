@@ -181,6 +181,8 @@ def check_hook_and_suite(errors: list[str]) -> str:
         "split and simplify this prompt",
         "decompile this prompt",
         "break down this long prompt",
+        "rewrite this rough idea into a prompt for Claude Code",
+        "rielabora questa idea in un prompt per Cursor",
     ):
         if not mod.wanted(en_prompt):
             errors.append(f"Hook EN mancato: {en_prompt!r}")

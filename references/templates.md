@@ -20,6 +20,9 @@ Modelli pronti da adattare nella fase 3. Ogni template applica le stesse regole 
 15. [Riga di sintesi riusabile](#15-riga-di-sintesi-riusabile)
 16. [Agente di un team uomo-agente (multiplayer)](#16-agente-di-un-team-uomo-agente)
 17. [*Prompt Decompiler* (*Break down / Adapt / Simplify / Split*)](#17-prompt-decompiler)
+18. [*File-Scope* per IDE e agenti di codice](#18-file-scope-per-ide-e-agenti-di-codice)
+19. [*Auditable Reasoning* (debug, logica, scelte tecniche)](#19-auditable-reasoning)
+20. [*Memory Block* e *Few-Shot XML Lock*](#20-memory-block-e-few-shot-xml-lock)
 
 ---
 
@@ -323,3 +326,63 @@ Scegli l'operazione richiesta (per `Adapt`, apri anche `references/target-tool-r
   Elimina ridondanze, micro-regole in conflitto e aggettivi vaghi mantenendo invariati scopo e vincoli verificabili (*Steerability* + anti-*Verbosity*).
 - **Split (sequenza multi-prompt):**
   Quando il prompt mescola compiti indipendenti o supera la *Working Memory*, spezza in `Prompt 1`, `Prompt 2`… indicando cosa passa da ciascun output all'input successivo.
+
+## 18. *File-Scope* per IDE e agenti di codice
+
+Per `Cursor`, `Windsurf`, `Cline`, `Copilot`, `Codex CLI` e `Claude Code` su patch mirate (dopo aver letto in sola lettura `CLAUDE.md`, manifest e file target reali).
+```
+File: [percorso/reale/file.ext]
+Funzione / componente: [nome esatto del simbolo]
+Comportamento attuale → desiderato: [errore o stato reale] → [comportamento atteso]
+
+Scope:
+- Modifica SOLO [funzione / sezione].
+- Non toccare: [.env*, migrazioni DB, lockfile, file fuori elenco].
+
+Vincoli:
+- Stack/versione: [es. Next.js 15, TypeScript strict]; nessuna nuova dipendenza senza chiedere.
+- Preserva firme, contratti API e tipi esistenti.
+
+Done when: [comando di test reale da package.json] passa e riporti l'output reale del comando.
+```
+
+## 19. *Auditable Reasoning*
+
+Per debug complesso, confronti tecnici o analisi logiche verificabili **senza** chiedere chain-of-thought nascosto (che non va richiesto a nessun modello, e degrada i modelli reasoning nativi).
+```
+[Enunciato del compito e fonti/codice allegati]
+
+Restituisci solo:
+1. Conclusione o causa radice (con file/riga o fonte citata).
+2. Assunzioni fatte.
+3. Evidenze o passaggi intermedi necessari per verificare la conclusione.
+4. Controlli eseguiti (comandi, controprove, casi limite).
+5. Incertezza residua o cosa resta non verificato.
+
+Non includere ragionamenti privati o tracce verbatim passo-passo.
+```
+
+## 20. *Memory Block* e *Few-Shot XML Lock*
+
+Usa il *Memory Block* **nei primi 30% del prompt** quando l'utente porta decisioni pregresse o tentativi già falliti; usa il *Few-Shot XML Lock* (2-5 esempi con casi limite) quando il formato rischia deriva o dopo due correzioni sul formato.
+```
+## Contesto da portare avanti (primi 30%)
+- Stack e strumenti fissati: [...]
+- Decisioni architetturali bloccate: [...]
+- Vincoli attivi da sessioni precedenti: [...]
+- Già provato e fallito (NON risuggerire): [tentativo → perché ha fallito]
+```
+```
+Segui esattamente questo schema (2-5 esempi inclusi i casi limite):
+<examples>
+  <example>
+    <input>[esempio input 1]</input>
+    <output>[esempio output 1]</output>
+  </example>
+  <example>
+    <input>[esempio caso limite 2]</input>
+    <output>[esempio output caso limite 2]</output>
+  </example>
+</examples>
+Applica lo stesso schema a: [input reale]
+```

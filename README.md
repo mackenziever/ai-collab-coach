@@ -38,8 +38,9 @@ ai-collab-coach/
 │   ├── fluency-4d-playbook.md            # 4D, modalità, tecniche, loop, checklist di Diligence
 │   ├── question-bank.md                  # domande per fase e per sintomo, trasformazioni debole → solido
 │   ├── audit-scorecard.md                # punteggio di un prompt (4D × 4 proprietà × 4 impronte), report prima/dopo
-│   ├── templates.md                      # template per modalità e tipi di prompt (system prompt, agenti, skill, Decompiler…), nota di trasparenza
-│   ├── target-tool-routing.md            # dialetti per strumento esterno (o3, Cursor, Ollama, Midjourney, ComfyUI, LTX…), Recency Gate e sicurezza
+│   ├── templates.md                      # template per modalità e tipi di prompt (system prompt, agenti, skill, Decompiler, File-Scope, Auditable Reasoning, Memory Block…)
+│   ├── rewrite-and-preflight.md          # rielaborazione universale: estrazione 9 dimensioni, auto-fix pattern, Gate pre-consegna in 6 punti
+│   ├── target-tool-routing.md            # dialetti per strumento esterno (o3, Cursor, Claude/GPT/Gemini/Grok/MiniMax, Perplexity/browser, Ollama, Midjourney, ComfyUI, LTX…), Recency Gate e sicurezza
 │   ├── worked-examples.md                # 7 sessioni complete (inclusi Privacy Gate/Zero-Share e Prompt Decompiler/tool esterni)
 │   ├── multiplayer-teams-playbook.md     # livello team: single/multiplayer, 4 principi, autonomia graduale, pre-controllo, checklist di prontezza
 │   ├── scientific-rigor-and-evals.md     # dati sensibili, verificabilità, decision modeling, Skill & Eval Forge, benchmark, Run It Twice
@@ -49,7 +50,7 @@ ai-collab-coach/
 │   ├── trigger-hook.py                   # facoltativo: attivazione garantita (vedi sotto)
 │   └── lint_skill.py                     # verifica deterministica offline (YAML, indici, ancore, segreti, matrice hook)
 └── tests/
-    └── run_suite.py                      # batteria di 18 casi (70 controlli) con verifiche automatiche (vedi tests/README.md)
+    └── run_suite.py                      # batteria di 19 casi (75 controlli) con verifiche automatiche (vedi tests/README.md)
 ```
 
 ## Installazione
@@ -168,9 +169,9 @@ Batteria di casi lanciati in sessioni pulite con controlli automatici sulle risp
 
 Le correzioni del primo giro hanno riguardato l'attivazione (frasi non riconosciute dall'hook) e il punteggio, che il modello stimava a occhio: ora `SKILL.md` impone di aprire prima `references/audit-scorecard.md` e di dare sempre i numeri. Con la 0.3.0 i test live hanno anche portato a rendere espliciti in `SKILL.md` il passaggio obbligatorio da `references/scientific-rigor-and-evals.md` (§4 e §6) al turno 1 per `Skill & Eval Forge` e `Benchmark` e la segnalazione di *Over-caution* sui log di sicurezza.
 
-Puoi eseguire il controllo deterministico offline (zero token) con `python extras/lint_skill.py` e ripetere le prove live da 18 casi (70 controlli) su Claude Code con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
+Puoi eseguire il controllo deterministico offline (zero token) con `python extras/lint_skill.py` e ripetere le prove live da 19 casi (75 controlli) su Claude Code con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)). La modalità di rielaborazione universale (`references/rewrite-and-preflight.md`) gestisce anche richieste grezze e informali estraendo in silenzio 9 dimensioni, applicando auto-fix sui difetti noti (inclusi *Split*, *Memory Block* per tentativi già falliti e lettura proattiva del repo locale) e verificando il prompt con il Gate in 6 punti prima della consegna.
 
-**Limiti:** i controlli automatici di `tests/run_suite.py` usano espressioni regolari per verificare l'applicazione del metodo, quindi vanno affiancati dalla lettura umana delle risposte; la batteria completa da 18 casi su Claude Sonnet va rilanciata separatamente per aggiornare `tests/report.md` dopo le modifiche della 0.4.1; sessioni lunghe di molti turni non provate.
+**Limiti:** i controlli automatici di `tests/run_suite.py` usano espressioni regolari per verificare l'applicazione del metodo, quindi vanno affiancati dalla lettura umana delle risposte; la batteria completa da 19 casi su Claude Sonnet va rilanciata separatamente per aggiornare `tests/report.md` dopo le modifiche della 0.5.0; sessioni lunghe di molti turni non provate.
 
 ## Licenza e attribuzione
 
