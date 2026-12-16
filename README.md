@@ -1,6 +1,6 @@
 # ai-collab-coach
 
-Skill per Claude Code che fa da **coach della collaborazione uomo-AI**: prima di scrivere un prompt (o di eseguire un compito complesso) pone poche domande mirate, al massimo 3-4 per turno, poi consegna un prompt pronto all'uso insieme a una griglia per controllare la risposta.
+Skill per agenti AI (Claude Code, Google Antigravity, Codex CLI, Cursor e qualsiasi ambiente compatibile con Agent Skills) che fa da **coach della collaborazione uomo-AI**: prima di scrivere un prompt (o di eseguire un compito complesso) pone poche domande mirate, al massimo 3-4 per turno, poi consegna un prompt pronto all'uso insieme a una griglia per controllare la risposta.
 
 Si basa esclusivamente su quattro corsi Claude Academy:
 - *AI Capabilities and Limitations*: le 4 proprietà del modello (*Next Token Prediction*, *Knowledge*, *Working Memory*, *Steerability*), le impronte del fine-tuning (*sycophancy*, *verbosity*, *over-caution*, *loose confidence calibration*) e le collisioni tra proprietà;
@@ -51,13 +51,65 @@ ai-collab-coach/
 
 ## Installazione
 
+### Per farla installare alla tua AI (copia-incolla)
+
+Incolla questo messaggio in qualsiasi agente AI (Claude Code, Google Antigravity, Codex CLI, Cursor, Windsurf):
+
+> Installa la skill `ai-collab-coach` dal repository `https://github.com/mackenziever/ai-collab-coach.git` seguendo la sezione "Istruzioni per agenti AI" del suo `README.md`, poi verifica l'installazione e confermami dove è attiva.
+
+### Installazione manuale per ambiente
+
+| Ambiente | Percorso | Note |
+|---|---|---|
+| **Claude Code** | `~/.claude/skills/ai-collab-coach` | Invocabile con `/ai-collab-coach` o in automatico; hook facoltativo in `extras/trigger-hook.py` |
+| **Google Antigravity** (standalone) | `~/.gemini/config/skills/ai-collab-coach` (o `.agents/skills/ai-collab-coach` per progetto) | Su Windows usa un clone diretto o `skills.json` (non usare junction NTFS in `~/.gemini/config/skills/`: lo scanner le ignora) |
+| **Google Antigravity + Claude Code** (sorgente unica) | Clone in `~/.claude/skills/ai-collab-coach` + `~/.gemini/config/skills.json` | Evita copie duplicate e mantiene le due AI sincronizzate |
+| **Codex CLI** | `~/.codex/skills/ai-collab-coach` (o `.agents/skills/ai-collab-coach`) | Riavvia o apri una nuova sessione dopo il clone |
+| **Cursor / altri Agent Skills** | `.cursor/skills/ai-collab-coach` oppure `.agents/skills/ai-collab-coach` | `.agents/skills/` nel repository rende la skill condivisa tra più AI nello stesso progetto |
+| **Chat web** (Claude.ai, ChatGPT, Gemini) | *Project files* / *Gem* / istruzioni personalizzate | Carica `SKILL.md` e i file di `references/` nel progetto |
+
+Comandi rapidi:
+
 ```bash
+# Claude Code (o sorgente unica condivisa)
 git clone https://github.com/mackenziever/ai-collab-coach.git ~/.claude/skills/ai-collab-coach
+
+# Google Antigravity standalone
+git clone https://github.com/mackenziever/ai-collab-coach.git ~/.gemini/config/skills/ai-collab-coach
+
+# Per singolo progetto (portabile su Antigravity, Codex, Cursor)
+git clone https://github.com/mackenziever/ai-collab-coach.git .agents/skills/ai-collab-coach
 ```
 
-Richiede Claude Code. L'hook facoltativo richiede Python 3 (su macOS e Linux usa `python3` al posto di `python` nel comando). Provata su Claude Code con Python 3.14 su Windows 11.
+Per condividere la copia di Claude Code con Google Antigravity senza duplicarla, aggiungi in `~/.gemini/config/skills.json` (facendo merge con eventuali voci già presenti):
 
-Puoi invocarla esplicitamente con `/ai-collab-coach` oppure lasciare che Claude Code la scelga da solo quando chiedi di scrivere, migliorare o diagnosticare un prompt.
+```json
+{
+  "entries": [
+    {
+      "path": "~/.claude/skills",
+      "include_only": ["ai-collab-coach"]
+    }
+  ]
+}
+```
+
+L'hook facoltativo richiede Python 3 (su macOS e Linux usa `python3` al posto di `python`). Provata su Claude Code e Google Antigravity con Python 3.14 su Windows 11.
+
+### Istruzioni per agenti AI (procedura di installazione automatica)
+
+Se sei un agente AI incaricato di installare `ai-collab-coach`, esegui questi passi in ordine:
+
+1. **Rileva gli ambienti presenti sull'host:** controlla quali di queste directory esistono già: `~/.claude/skills`, `~/.gemini/config`, `~/.codex/skills`, `~/.agents/skills`, `.agents/skills`, `.cursor/skills`.
+2. **Evita duplicati se già presente:** se `ai-collab-coach` esiste già in una di queste cartelle ed è un repo Git, aggiornalo con `git -C <percorso> pull --ff-only` invece di riclonarlo.
+3. **Installa nella posizione giusta (preferisci una sorgente unica):**
+   - Se esistono sia `~/.claude/skills` sia `~/.gemini/config`: clona `https://github.com/mackenziever/ai-collab-coach.git` una sola volta in `~/.claude/skills/ai-collab-coach` e registra la voce sopra in `~/.gemini/config/skills.json` con merge sicuro del JSON esistente (senza sovrascrivere altre `entries` o `inherits`). **Su Windows non creare junction NTFS** dentro `~/.gemini/config/skills/`, perché Antigravity non le rileva.
+   - Altrimenti clona nella directory globale dell'ambiente attivo (`~/.claude/skills/ai-collab-coach`, `~/.gemini/config/skills/ai-collab-coach`, `~/.codex/skills/ai-collab-coach` o `~/.agents/skills/ai-collab-coach`) oppure in `.agents/skills/ai-collab-coach` se l'utente vuole un'installazione limitata al progetto corrente.
+   - Se stai configurando un ambiente multi-AI che non supporta `~/.gemini/config/skills.json` (es. Codex o Cursor su un repo già clonato altrove), usa un clone dedicato o `.agents/skills/ai-collab-coach` nel progetto anziché link che l'agente potrebbe ignorare.
+4. **Verifica obbligatoria post-installazione:**
+   - Controlla che `SKILL.md` esista nel percorso installato, abbia il frontmatter YAML con `name: ai-collab-coach` e che tutti i file in `references/` elencati in `## Struttura` siano presenti.
+   - Se hai installato l'hook facoltativo in Claude Code, esegui `python extras/trigger-hook.py --selftest` (`python3` su macOS/Linux) e verifica l'output `selftest OK`.
+   - Conferma all'utente i percorsi esatti configurati, l'esito dei controlli e avvisalo che la skill sarà disponibile dalla sessione nuova successiva (o subito con lettura diretta di `SKILL.md`).
 
 ## Se la skill non si attiva da sola
 
@@ -101,19 +153,20 @@ Non serve per richieste che non riguardano la collaborazione con l'AI (traduzion
 
 ## Prove eseguite
 
-Batteria di 12 casi lanciati in sessioni pulite con controlli automatici sulle risposte, più verifica della struttura:
+Batteria di casi lanciati in sessioni pulite con controlli automatici sulle risposte, più verifica della struttura e degli hook:
 
 | Prova | Esito |
 |---|---|
-| Struttura (intestazione, indici, link interni, file citati) | 25/25 |
-| Autotest dei due hook | superati |
-| Comportamento, 12 casi (prompt nuovo, prompt da migliorare con punteggio, diagnosi in due giri, workflow, percorso rapido, prompt già solido, tema sensibile, agente, "niente domande", inglese, due richieste estranee) | 26/38 al primo giro, 38/38 dopo le correzioni |
+| Struttura (intestazione YAML, `description <= 1024`, indici nei `references/`, link interni) | superata (`SKILL.md` 237 righe, `description` 1018 caratteri) |
+| Autotest degli hook (`extras/trigger-hook.py` e hook globale) + matrice sui 16 prompt della suite | superati (`selftest OK`, 16/16) |
+| Comportamento v0.1.0, 12 casi su Claude Code Sonnet (prompt nuovo, prompt da migliorare con punteggio, diagnosi in due giri, workflow, percorso rapido, prompt già solido, tema sensibile, agente, "niente domande", inglese, due richieste estranee) | 26/38 al primo giro, 38/38 dopo le correzioni |
+| Comportamento v0.3.0 in Google Antigravity, `Run 1` + `Run 2` sui 5 casi nuovi/critici (`H-sensibile`, `K-team`, `L-privacy`, `M-forge`, `N-benchmark`) contro le asserzioni di `tests/run_suite.py` e `references/eval-prompts.md` | **41/41** (9 esecuzioni isolate su 2 turni dove previsto) |
 
-Le correzioni del primo giro hanno riguardato l'attivazione (frasi non riconosciute dall'hook) e il punteggio, che il modello stimava a occhio: ora `SKILL.md` impone di aprire prima `references/audit-scorecard.md` e di dare sempre i numeri.
+Le correzioni del primo giro hanno riguardato l'attivazione (frasi non riconosciute dall'hook) e il punteggio, che il modello stimava a occhio: ora `SKILL.md` impone di aprire prima `references/audit-scorecard.md` e di dare sempre i numeri. Con la 0.3.0 i test live hanno anche portato a rendere espliciti in `SKILL.md` il passaggio obbligatorio da `references/scientific-rigor-and-evals.md` (§4 e §6) al turno 1 per `Skill & Eval Forge` e `Benchmark` e la segnalazione di *Over-caution* sui log di sicurezza.
 
-Puoi ripetere le prove con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
+Puoi ripetere l'intera batteria di 16 casi (60 controlli) su Claude Code con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
 
-**Limiti:** prove fatte su un solo modello (Sonnet) con un caso o due per tipo, quindi dimostrano che il metodo funziona, non quanto sia robusto su richieste molto diverse; i controlli sono espressioni regolari, non un giudizio umano; sessioni lunghe di molti turni non provate.
+**Limiti:** i controlli automatici di `tests/run_suite.py` usano espressioni regolari per verificare l'applicazione del metodo, quindi vanno affiancati dalla lettura umana delle risposte; la batteria completa da 16 casi su Claude Sonnet va rilanciata separatamente per aggiornare `tests/report.md` dopo le modifiche della 0.3.0; sessioni lunghe di molti turni non provate.
 
 ## Licenza e attribuzione
 
