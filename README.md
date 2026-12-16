@@ -143,7 +143,7 @@ Il coach chiede al massimo 3-4 cose (che decisione serve prendere, che parti con
 - una griglia di controllo per la risposta (citazioni verificabili, clausole saltate, sicurezza dichiarata ma non motivata);
 - una riga di fiducia calibrata: cosa fidarsi, cosa verificare a mano.
 
-`references/worked-examples.md` contiene cinque sessioni complete, una per tipo di ingresso: prompt da zero, prompt da migliorare con punteggio prima e dopo, output sbagliato da diagnosticare, workflow con l'AI, richiesta già chiara a basso rischio.
+`references/worked-examples.md` contiene sette sessioni complete: prompt da zero, prompt da migliorare con punteggio prima e dopo, output sbagliato da diagnosticare, workflow con l'AI, richiesta già chiara a basso rischio, Privacy Gate / *Zero-Share Code Mode*, *Prompt Decompiler* e strumenti esterni (`o3` + `Cursor`).
 
 ## Quando si attiva
 
@@ -170,7 +170,7 @@ Le correzioni del primo giro hanno riguardato l'attivazione (frasi non riconosci
 
 Puoi eseguire il controllo deterministico offline (zero token) con `python extras/lint_skill.py` e ripetere le prove live da 18 casi (70 controlli) su Claude Code con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
 
-**Limiti:** i controlli automatici di `tests/run_suite.py` usano espressioni regolari per verificare l'applicazione del metodo, quindi vanno affiancati dalla lettura umana delle risposte; la batteria completa da 16 casi su Claude Sonnet va rilanciata separatamente per aggiornare `tests/report.md` dopo le modifiche della 0.3.0; sessioni lunghe di molti turni non provate.
+**Limiti:** i controlli automatici di `tests/run_suite.py` usano espressioni regolari per verificare l'applicazione del metodo, quindi vanno affiancati dalla lettura umana delle risposte; la batteria completa da 18 casi su Claude Sonnet va rilanciata separatamente per aggiornare `tests/report.md` dopo le modifiche della 0.4.1; sessioni lunghe di molti turni non provate.
 
 ## Licenza e attribuzione
 

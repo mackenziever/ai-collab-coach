@@ -23,6 +23,8 @@ SECRET_PATTERNS = [
     re.compile(r"\bsk-(?:live|proj|ant)-[A-Za-z0-9_-]{12,}\b"),
     re.compile(r"\bghp_[A-Za-z0-9]{20,}\b"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
+    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
 ]
 
 
@@ -174,7 +176,12 @@ def check_hook_and_suite(errors: list[str]) -> str:
         else:
             errors.append(f"Hook mismatch su {cid}: atteso {exp}, ottenuto {got}")
 
-    for en_prompt in ("help me adapt this prompt for Cursor", "split and simplify this prompt"):
+    for en_prompt in (
+        "help me adapt this prompt for Cursor",
+        "split and simplify this prompt",
+        "decompile this prompt",
+        "break down this long prompt",
+    ):
         if not mod.wanted(en_prompt):
             errors.append(f"Hook EN mancato: {en_prompt!r}")
 

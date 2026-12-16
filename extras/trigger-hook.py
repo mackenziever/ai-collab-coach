@@ -55,7 +55,8 @@ def selftest():
            'conviene passare al nuovo modello per i miei task?', 'turn this into a reusable skill', 'ho un CSV con le cartelle cliniche di 300 pazienti: analizzalo',
            'voglio farne una skill che lo faccia da sola', 'il mio team di 6 persone vuole usare un agente AI nel canale condiviso',
            'adatta questo prompt per o3 e per Cursor', 'scomponi e adatta questo prompt per Midjourney',
-           'help me adapt this prompt for Cursor', 'split and simplify this prompt']
+           'help me adapt this prompt for Cursor', 'split and simplify this prompt',
+           'decompile this prompt', 'break down this long prompt']
     no = ['traduci in inglese: buongiorno', 'scrivi una funzione che somma due numeri',
           'il prompt dei comandi di Windows non si apre', '/ai-collab-coach migliora questo prompt',
           "il cliente ha sbagliato l'ordine, scrivigli una mail"]
