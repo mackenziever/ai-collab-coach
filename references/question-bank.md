@@ -14,6 +14,7 @@ Regola di selezione: preferisci la domanda che (1) chiude l'ambiguità più risc
 7. [Quale domanda per quale tipo di richiesta](#7-quale-domanda-per-quale-tipo-di-richiesta)
 8. [Trasformazioni: da prompt debole a prompt solido](#8-trasformazioni)
 9. [Multiplayer e prontezza del team](#9-multiplayer-e-prontezza-del-team)
+10. [Dati sensibili, verificabilità, eval e benchmark](#10-dati-sensibili-verificabilità-eval-e-benchmark)
 
 ---
 
@@ -130,6 +131,9 @@ Quando l'utente arriva con un output sbagliato: chiedi o deduci il sintomo, poi 
 | Codice o automazione ripetibile | Input/output esatti ed esempio; criterio di riuscita verificabile (test); limiti di ciò che può toccare (*Agency*) |
 | Workflow / progetto multi-fase | Obiettivo finale; cosa resta all'umano; scomposizione in sotto-compiti; modalità per ciascuno |
 | Agente o workflow di team (più persone/agenti) | Single o multiplayer?; ruoli scritti; stella polare; livello di autonomia; accessi minimi; pre-controllo prima della revisione umana (§9) |
+| Dati potenzialmente riservati (CSV clinici, aziendali, di clienti) | Privacy Gate (3 domande); schema delle colonne; dove gira lo script (§10) |
+| Scegliere tra alternative / cambiare modello o strumento | Criteri e pesi (*Decision Modeling*); 5 task reali con input fissi; N run consecutivi richiesti (§10) |
+| Trasformare un lavoro riuscito in skill | Input e output approvato; regole che correggi ancora; criteri PASS/FAIL (§10) |
 
 ## 8. Trasformazioni
 
@@ -223,3 +227,56 @@ Usa questa sezione quando il compito coinvolge più persone o più agenti (`mult
 - Da 1 a 5, quanto sei d'accordo con: informazioni aperte e ricercabili invece che in DM; responsabili scritti, agenti inclusi; strumenti giusti per ogni compagno; un controllo prima che una persona veda il lavoro; una stella polare che tutti possono indicare? (parti dal punto più basso)
 - Quali decisioni recenti sono rimaste in chat private o a voce e vanno portate in un documento condiviso?
 - Qual è il primo esperimento piccolo e a basso rischio, chi ne risponde e quale segnale osservabile dirà tra una o due settimane che funziona?
+
+## 10. Dati sensibili, verificabilità, eval e benchmark
+
+Dal corso *AI Fluency for Scientists* (`scientific-rigor-and-evals.md`). Le domande già presenti sopra (fonti, ancoraggio, pre-controllo) non si ripetono: qui solo ciò che è nuovo.
+
+**Privacy Gate (fase 1)**
+- *I dati sono solo tuoi, o anche di collaboratori, pazienti, clienti, finanziatori, o riguardano brevetti non depositati?*
+- *Potrebbero identificare una persona, anche combinando età, CAP, date e condizioni rare?*
+- *Il piano che usi (consumer, team, API) copre questa classe di dati? Che uso/retention prevede?* (non assumere il tier)
+
+**Zero-Share (fase 1, se il gate scatta)**
+- Puoi descrivermi solo lo schema: colonne, tipi, valori mancanti, dimensioni? (default: sì, con 2-3 righe inventate)
+- Dove eseguirai lo script (locale, ambiente autorizzato)? Se dà errore, sanifichi lo stack trace prima di reincollarlo?
+
+**Verificabilità e ruoli (fasi 1-3)**
+- *Puoi verificare l'output in pochi minuti, o un errore passerebbe inosservato?* (se no: parti da un caso più verificabile)
+- Cosa decidi tu (ipotesi, priorità, decisione finale) e cosa fa l'AI (opzioni, codice, sintesi, critica)?
+- Qual è la **decisione reale** e qual è il **sotto-compito** di questo turno? (obiettivo tuo vs obiettivo dell'AI)
+- Che sottodominio, che vincoli metodologici e che standard di fonti (es. solo peer-reviewed)?
+- Quali conoscenze tacite do per scontate? Vuoi che ti intervisti? (Modalità Intervista)
+
+**Scomposizione e decisione (fasi 1 e 3)**
+- Per ogni step: input, processo, output, come lo controlli. Quale passaggio fai "a occhio"? Quale step produce più di un output? L'output dello step N è l'input esatto dello step N+1?
+- Quali criteri contano per scegliere, con che pesi (modificabili da te)? Quale dato nuovo ribalterebbe la raccomandazione?
+
+**Memoria e contesto (fase 2)**
+- Ripeti spesso lo stesso contesto? Lo salviamo in `CLAUDE.md`/`context.md`?
+- Stai confrontando prompt o modelli? Allora la *Memory* va spenta.
+
+**Ambizione (fase 3)**
+- *Altitude*: qual è l'obiettivo vero dietro il task? *Depth*: come lo farebbe il massimo esperto? *Range*: quale metodo di un altro campo lo cambierebbe?
+- Qual è un compito che ti aspetti fallisca e non hai provato di recente?
+
+**Skill & Eval Forge**
+- Hai un input e un output che approvi? Quali correzioni continui a fare a mano sull'output?
+- Cosa NON deve fare questa skill (*Out of Scope*)?
+- Per l'eval: quali 3 attributi decidono se l'output è accettabile e come si riconoscono PASS e FAIL? Quale riga leggerebbero in modo opposto due valutatori?
+
+**Benchmark (fase 4)**
+- Quali 5 task reali (2-3 che riescono con correzioni, 2-3 che oggi falliscono)? Input esatti salvati?
+- Quanto costa un errore su questo task (clinico, legale, finanziario, reputazionale)? Da lì: quanti run consecutivi PASS (N) prima di cambiare workflow, e quale controllo umano resta comunque?
+
+**Diligence (fase 5)**
+- Prima di inviare: verifichi riga per riga numeri, citazioni e affermazioni? Chi firma risponde di tutto.
+- Chi richiede una dichiarazione sull'uso dell'AI (rivista, finanziatore, datore di lavoro, cliente), dove e con che dettaglio?
+
+**Per sintomo**
+| Sintomo | Ipotesi | Fix |
+|---|---|---|
+| "Mi ha dato una risposta che non so controllare" | Contratto di Verificabilità assente | Chiedi codice/passaggi, assunzioni, fonti, mappa dell'incertezza |
+| "Mi dice sempre quale opzione scegliere, ma non mi convince" | Decisione delegata (*sycophancy*) | *Decision Modeling*: criteri, pesi, matrice, "cosa indebolirebbe la raccomandazione" |
+| "Il nuovo modello sembra migliore" | Un solo run, rumore non misurato | Benchmark a 5 task + *Run It Twice* con Memory spenta |
+| "La skill funziona a volte" | Regole implicite mancanti | Delta-rule dal caso nuovo + eval PASS/FAIL con evidenze |

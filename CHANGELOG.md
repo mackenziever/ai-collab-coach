@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (16/12/2026)
+
+Livello scientifico, dal corso *AI Fluency for Scientists* (beta).
+
+- Nuovo `references/scientific-rigor-and-evals.md`: Privacy Gate e *Zero-Share Code Mode*, contesto minimo e memoria, Contratto di Verificabilità, scomposizione con 3 controlli, *Decision Modeling*, *Skill & Eval Forge*, *Altitude / Depth / Range*, benchmark a 5 task e *Run It Twice*.
+- `SKILL.md`: tre modalità di avvio (guidata, diagnostica, Skill & Eval Forge), fase 1 con Privacy Gate, verificabilità e ruoli, fase 2 con memoria, fase 3 con intervista e contratto, fase 4 con draft zero e benchmark, fase 5 con accountability e disclosure.
+- Banca di domande §10, `references/eval-prompts.md` (3 casi), casi `L-privacy`, `M-forge`, `N-benchmark` in `tests/run_suite.py`, nuovi pattern dell'hook.
+
 ## 0.2.0 (14/12/2026)
 
 Livello team, dal corso *Building Effective Human-Agent Teams* (beta).

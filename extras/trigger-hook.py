@@ -12,7 +12,11 @@ ASK = re.compile(
     r"|system\s+prompt|istruzioni\s+(per|a|di)\s+(un\s+|il\s+|lo\s+|una\s+|mio\s+)?(agente|sotto-?agente|subagent|assistente|chatbot|bot|gpt\w*|modello|claude|chatgpt)"
     r"|prompt\W+(?:\w+\W+){0,3}(miglior\w*|efficac\w*|solid\w*)"
     r"|workflow\s+con\s+(l'|la\s+)?(ai|ia)"
-    r"|(team|squadra)\s+uomo-?agente|human-agent\s+team|multiplayer\s+(ai|agent)|agent\w*\s+(?:\w+\s+){0,3}(nel|per il|del)\s+(mio\s+)?(team|gruppo di lavoro|azienda|studio)"
+    r"|(team|squadra)\s+uomo-?agente|human-agent\s+team|multiplayer\s+(ai|agent)|agent\w*\s+(?:\w+\s+){0,3}(nel|per il|del)\s+(mio\s+)?(team|gruppo di lavoro|azienda|studio)|(team|squadra|gruppo di lavoro)\W+(?:\w+\W+){0,6}agent\w*\s+(ai|ia)"
+    r"|dati\s+(sensibili|riservat\w*|clinic\w*|personali)\W+(?:\w+\W+){0,6}(ai|ia|chatgpt|claude)|(senza|non)\s+(condivider\w*|caricar\w*)\W+(?:\w+\W+){0,3}dati"
+    r"|(csv|file|tabella|cartell\w+|dati)\W+(?:\w+\W+){0,6}(clinic\w*|pazient\w*|riservat\w*)"
+    r"|(costru\w*|crea\w*|scriv\w*)\W+(?:\w+\W+){0,3}(eval|benchmark)\b|(trasform\w*|fai\w*|crea\w*|farne)\W+(?:\w+\W+){0,6}skill|nuovo\s+modello.{0,40}conviene|conviene.{0,40}nuovo\s+modello"
+    r"|(analy[sz]e|build|create)\W+(?:\w+\W+){0,3}(sensitive data|pass/?fail eval|personal benchmark)|(turn|make)\W+(?:\w+\W+){0,4}reusable\s+skill"
     r"|(craft|write|improve|refine|fix)\w*\W+(?:\w+\W+){0,3}prompt"
     r"|why\s+did\s+(the\s+)?(ai|model|chatgpt|claude)\s+(get|make)", re.I)
 AI_NAMED = re.compile(r"\b(chatgpt|gpt-?\w*|claude|gemini|copilot|llm|l'ai|l'ia|un'ai|all'ai|all'ia|intelligenza artificiale|the ai|the model)\b", re.I)
@@ -46,7 +50,10 @@ def selftest():
            "imposta il workflow con l'AI", 'help me craft a prompt', 'why did the AI get this wrong?',
            "l'AI ha ignorato la clausola a pagina 23, perché?", 'scrivi le istruzioni per un sotto-agente',
            'dammi solo il prompt per 5 nomi di cocktail', 'scrivimi il system prompt del chatbot',
-           "voglio inserire un agente AI nel mio team di 5 persone", 'how do we build a human-agent team?']
+           "voglio inserire un agente AI nel mio team di 5 persone", 'how do we build a human-agent team?', "analizza questo CSV di dati clinici senza condividerli con l'AI",
+           'costruisci un eval pass/fail per la mia skill', 'crea una skill riutilizzabile da questo lavoro',
+           'conviene passare al nuovo modello per i miei task?', 'turn this into a reusable skill', 'ho un CSV con le cartelle cliniche di 300 pazienti: analizzalo',
+           'voglio farne una skill che lo faccia da sola', 'il mio team di 6 persone vuole usare un agente AI nel canale condiviso']
     no = ['traduci in inglese: buongiorno', 'scrivi una funzione che somma due numeri',
           'il prompt dei comandi di Windows non si apre', '/ai-collab-coach migliora questo prompt',
           "il cliente ha sbagliato l'ordine, scrivigli una mail"]

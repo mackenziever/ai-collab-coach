@@ -2,9 +2,10 @@
 
 Skill per Claude Code che fa da **coach della collaborazione uomo-AI**: prima di scrivere un prompt (o di eseguire un compito complesso) pone poche domande mirate, al massimo 3-4 per turno, poi consegna un prompt pronto all'uso insieme a una griglia per controllare la risposta.
 
-Si basa esclusivamente su tre corsi Claude Academy:
+Si basa esclusivamente su quattro corsi Claude Academy:
 - *AI Capabilities and Limitations*: le 4 proprietà del modello (*Next Token Prediction*, *Knowledge*, *Working Memory*, *Steerability*), le impronte del fine-tuning (*sycophancy*, *verbosity*, *over-caution*, *loose confidence calibration*) e le collisioni tra proprietà;
 - *Building Effective Human-Agent Teams* (beta): dal single-player al multiplayer AI, le 3 capacità di un agente compagno di squadra, i 4 principi di un team sano (ruoli chiari, stella polare scritta, rilascio graduale, giusto accesso alle informazioni) e la checklist di prontezza in 5 punti;
+- *AI Fluency for Scientists* (beta): Privacy Gate a 3 domande e *Zero-Share Code Mode* per dati riservati, Contratto di Verificabilità, *Decision Modeling*, eval PASS/FAIL a 4 passi, benchmark personale a 5 task con *Run It Twice* e regole decisionali pre-impostate;
 - *AI Fluency: Framework and foundations*: il 4D Framework (*Delegation*, *Description*, *Discernment*, *Diligence*), le modalità *Automation / Augmentation / Agency* e il loop *Description-Discernment*.
 
 ## Cosa fa
@@ -18,6 +19,8 @@ Cinque fasi, ognuna con un criterio di passaggio esplicito:
 5. **Diligence**: dati sensibili, nota di trasparenza, verifica prima dell'uso e una riga di sintesi riusabile.
 
 Se il compito riguarda un team o più agenti (un agente nel canale condiviso, un workflow ricorrente), la fase 1 aggiunge il triage single-player / multiplayer: ruoli scritti, stella polare, livello di autonomia (bozza, proposta con approvazione, esecuzione controllata), accessi minimi, e la fase 4 un pre-controllo (rubrica, test o secondo agente) prima che una persona veda il lavoro.
+
+Tre modalità di avvio: **guidata** (intervista breve, default), **diagnostica** (prompt o output fallito) e **Skill & Eval Forge**, che trasforma un lavoro già fatto bene in una skill con rubrica PASS/FAIL e mini-benchmark. Se i dati sono riservati, la fase 1 pone il Privacy Gate e passa a *Zero-Share*: nessun dato reale nel prompt, solo lo schema e uno script da eseguire in locale.
 
 Se la richiesta è già chiara e a basso rischio, il coach salta le domande, dichiara i default che ha adottato e consegna subito il prompt.
 
@@ -37,11 +40,13 @@ ai-collab-coach/
 │   ├── audit-scorecard.md                # punteggio di un prompt (4D × 4 proprietà × 4 impronte), report prima/dopo
 │   ├── templates.md                      # template per modalità e tipi di prompt (system prompt, agenti, skill…), nota di trasparenza
 │   ├── worked-examples.md                # 5 sessioni complete, una per ogni tipo di richiesta
-│   └── multiplayer-teams-playbook.md     # livello team: single/multiplayer, 4 principi, autonomia graduale, pre-controllo, checklist di prontezza
+│   ├── multiplayer-teams-playbook.md     # livello team: single/multiplayer, 4 principi, autonomia graduale, pre-controllo, checklist di prontezza
+│   ├── scientific-rigor-and-evals.md     # dati sensibili, verificabilità, decision modeling, Skill & Eval Forge, benchmark, Run It Twice
+│   └── eval-prompts.md                   # 3 casi PASS/FAIL del livello scientifico (privacy, forge, benchmark)
 ├── extras/
 │   └── trigger-hook.py                   # facoltativo: attivazione garantita (vedi sotto)
 └── tests/
-    └── run_suite.py                      # batteria di 12 casi con controlli automatici (vedi tests/README.md)
+    └── run_suite.py                      # batteria di 16 casi con controlli automatici (vedi tests/README.md)
 ```
 
 ## Installazione
