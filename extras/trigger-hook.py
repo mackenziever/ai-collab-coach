@@ -8,7 +8,7 @@ import re
 import sys
 
 ASK = re.compile(
-    r"(scriv\w*|prepar\w*|miglior\w*|rifin\w*|ottimizz\w*|sistem\w*|correggi\w*|valut\w*|riscriv\w*|dammi|fammi|crea\w*|genera\w*)\W+(?:\w+\W+){0,4}prompt"
+    r"(scriv\w*|prepar\w*|miglior\w*|rifin\w*|ottimizz\w*|sistem\w*|correggi\w*|valut\w*|riscriv\w*|dammi|fammi|crea\w*|genera\w*|adatt\w*|scompon\w*|semplific\w*|divid\w*|spezz\w*)\W+(?:\w+\W+){0,4}prompt"
     r"|system\s+prompt|istruzioni\s+(per|a|di)\s+(un\s+|il\s+|lo\s+|una\s+|mio\s+)?(agente|sotto-?agente|subagent|assistente|chatbot|bot|gpt\w*|modello|claude|chatgpt)"
     r"|prompt\W+(?:\w+\W+){0,3}(miglior\w*|efficac\w*|solid\w*)"
     r"|workflow\s+con\s+(l'|la\s+)?(ai|ia)"
@@ -53,7 +53,8 @@ def selftest():
            "voglio inserire un agente AI nel mio team di 5 persone", 'how do we build a human-agent team?', "analizza questo CSV di dati clinici senza condividerli con l'AI",
            'costruisci un eval pass/fail per la mia skill', 'crea una skill riutilizzabile da questo lavoro',
            'conviene passare al nuovo modello per i miei task?', 'turn this into a reusable skill', 'ho un CSV con le cartelle cliniche di 300 pazienti: analizzalo',
-           'voglio farne una skill che lo faccia da sola', 'il mio team di 6 persone vuole usare un agente AI nel canale condiviso']
+           'voglio farne una skill che lo faccia da sola', 'il mio team di 6 persone vuole usare un agente AI nel canale condiviso',
+           'adatta questo prompt per o3 e per Cursor', 'scomponi e adatta questo prompt per Midjourney']
     no = ['traduci in inglese: buongiorno', 'scrivi una funzione che somma due numeri',
           'il prompt dei comandi di Windows non si apre', '/ai-collab-coach migliora questo prompt',
           "il cliente ha sbagliato l'ordine, scrivigli una mail"]

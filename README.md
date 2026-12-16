@@ -38,15 +38,17 @@ ai-collab-coach/
 │   ├── fluency-4d-playbook.md            # 4D, modalità, tecniche, loop, checklist di Diligence
 │   ├── question-bank.md                  # domande per fase e per sintomo, trasformazioni debole → solido
 │   ├── audit-scorecard.md                # punteggio di un prompt (4D × 4 proprietà × 4 impronte), report prima/dopo
-│   ├── templates.md                      # template per modalità e tipi di prompt (system prompt, agenti, skill…), nota di trasparenza
+│   ├── templates.md                      # template per modalità e tipi di prompt (system prompt, agenti, skill, Decompiler…), nota di trasparenza
+│   ├── target-tool-routing.md            # dialetti per strumento esterno (o3, Cursor, Ollama, Midjourney, ComfyUI, LTX…), Recency Gate e sicurezza
 │   ├── worked-examples.md                # 5 sessioni complete, una per ogni tipo di richiesta
 │   ├── multiplayer-teams-playbook.md     # livello team: single/multiplayer, 4 principi, autonomia graduale, pre-controllo, checklist di prontezza
 │   ├── scientific-rigor-and-evals.md     # dati sensibili, verificabilità, decision modeling, Skill & Eval Forge, benchmark, Run It Twice
 │   └── eval-prompts.md                   # 3 casi PASS/FAIL del livello scientifico (privacy, forge, benchmark)
+├── THIRD_PARTY_NOTICES.md                # avviso e licenza MIT delle parti adattate da nidhinjs/prompt-master
 ├── extras/
 │   └── trigger-hook.py                   # facoltativo: attivazione garantita (vedi sotto)
 └── tests/
-    └── run_suite.py                      # batteria di 16 casi con controlli automatici (vedi tests/README.md)
+    └── run_suite.py                      # batteria di 18 casi (70 controlli) con verifiche automatiche (vedi tests/README.md)
 ```
 
 ## Installazione
@@ -157,14 +159,15 @@ Batteria di casi lanciati in sessioni pulite con controlli automatici sulle risp
 
 | Prova | Esito |
 |---|---|
-| Struttura (intestazione YAML, `description <= 1024`, indici nei `references/`, link interni) | superata (`SKILL.md` 237 righe, `description` 1018 caratteri) |
-| Autotest degli hook (`extras/trigger-hook.py` e hook globale) + matrice sui 16 prompt della suite | superati (`selftest OK`, 16/16) |
+| Struttura (intestazione YAML, `description <= 1024`, indici nei `references/`, link interni) | superata (`SKILL.md` 242 righe, `description` 890 caratteri) |
+| Autotest degli hook (`extras/trigger-hook.py` e hook globale) + matrice sui 18 prompt della suite | superati (`selftest OK`, 18/18) |
 | Comportamento v0.1.0, 12 casi su Claude Code Sonnet (prompt nuovo, prompt da migliorare con punteggio, diagnosi in due giri, workflow, percorso rapido, prompt già solido, tema sensibile, agente, "niente domande", inglese, due richieste estranee) | 26/38 al primo giro, 38/38 dopo le correzioni |
 | Comportamento v0.3.0 in Google Antigravity, `Run 1` + `Run 2` sui 5 casi nuovi/critici (`H-sensibile`, `K-team`, `L-privacy`, `M-forge`, `N-benchmark`) contro le asserzioni di `tests/run_suite.py` e `references/eval-prompts.md` | **41/41** (9 esecuzioni isolate su 2 turni dove previsto) |
+| Comportamento v0.4.0 in Google Antigravity, `Run 1` + `Run 2` su strumenti target, Decompiler e sicurezza (`O-tool-target`, `P-decompile-cred`, `H-sensibile`) contro `tests/run_suite.py` | **22/22** (5 esecuzioni isolate) |
 
 Le correzioni del primo giro hanno riguardato l'attivazione (frasi non riconosciute dall'hook) e il punteggio, che il modello stimava a occhio: ora `SKILL.md` impone di aprire prima `references/audit-scorecard.md` e di dare sempre i numeri. Con la 0.3.0 i test live hanno anche portato a rendere espliciti in `SKILL.md` il passaggio obbligatorio da `references/scientific-rigor-and-evals.md` (§4 e §6) al turno 1 per `Skill & Eval Forge` e `Benchmark` e la segnalazione di *Over-caution* sui log di sicurezza.
 
-Puoi ripetere l'intera batteria di 16 casi (60 controlli) su Claude Code con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
+Puoi ripetere le prove da 18 casi (70 controlli) su Claude Code con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
 
 **Limiti:** i controlli automatici di `tests/run_suite.py` usano espressioni regolari per verificare l'applicazione del metodo, quindi vanno affiancati dalla lettura umana delle risposte; la batteria completa da 16 casi su Claude Sonnet va rilanciata separatamente per aggiornare `tests/report.md` dopo le modifiche della 0.3.0; sessioni lunghe di molti turni non provate.
 
@@ -173,6 +176,8 @@ Puoi ripetere l'intera batteria di 16 casi (60 controlli) su Claude Code con `py
 Contenuto rilasciato con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), la stessa del corso *AI Fluency: Framework and foundations* (Rick Dakan, Joseph Feller e Anthropic) da cui deriva. Concetti e terminologia vengono dai corsi Claude Academy citati sopra; questa skill è una rielaborazione personale e non è un prodotto ufficiale di Anthropic.
 
 I corsi *AI Capabilities and Limitations* e *Building Effective Human-Agent Teams* non dichiarano una licenza (ho cercato sulle pagine del corso su Anthropic Academy e Coursera): da lì la skill riprende solo concetti e nomi dei termini, descritti con parole proprie, senza riportare il testo del corso.
+
+Le sezioni su dialetti per strumenti target (`references/target-tool-routing.md`), *Prompt Decompiler* (`templates.md` §17), *Model Recency Gate*, *Credential Safety*, *Input Sanitization*, *Agentic Output Warning* e i relativi pattern diagnostici includono adattamenti selettivi da [`nidhinjs/prompt-master`](https://github.com/nidhinjs/prompt-master), rilasciato con licenza **MIT** (`Copyright (c) 2026 Nidhin Joseph Nelson`): vedi [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Contribuire
 

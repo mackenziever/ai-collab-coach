@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 (16/12/2026)
+
+Strumenti target esterni, *Prompt Decompiler* e sicurezza operativa (con adattamenti selettivi da `nidhinjs/prompt-master`, licenza MIT).
+
+- Nuovo `references/target-tool-routing.md`: *Model Recency Gate* (UI vs API), famiglie reasoning nativi (`o3`/`DeepSeek-R1`/`Qwen3`), IDE/agenti a file (`Cursor`, `Windsurf`, `Cline`, `Copilot`, `Codex`, `Claude Code`), modelli locali (`Ollama`/`Llama`/`Mistral`/`Qwen2.5`), immagine/ComfyUI/Reference Editing/3D/voce/workflow ed eccezione esplicita LTX Video (prosa continua).
+- `references/templates.md`: stato iniziale/target e strategia di sessione in §4 (*Agency*), puntatore a `target-tool-routing.md` in §11 e nuova sezione §17 *Prompt Decompiler* (`Break down / Adapt / Simplify / Split`).
+- `references/capabilities-diagnostic.md` e `question-bank.md`: *context rot*, prompt multi-compito/emotivi, *scope failures* sul codice e routing strumenti target.
+- `SKILL.md`: *Credential Safety* (`[ENV_VAR_NAME]`), *Input Sanitization* (dati inerti contro prompt injection), *Agentic Output Warning* e `description` compattata con nuovi trigger.
+- `THIRD_PARTY_NOTICES.md` e `README.md`: attribuzione MIT esplicita (`Copyright (c) 2026 Nidhin Joseph Nelson`).
+- Casi `O-tool-target` e `P-decompile-cred` in `tests/run_suite.py` (18 casi totali, 70 controlli) e nuovi pattern negli hook.
+
 ## 0.3.0 (16/12/2026)
 
 Livello scientifico, dal corso *AI Fluency for Scientists* (beta).

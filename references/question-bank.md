@@ -119,6 +119,8 @@ Quando l'utente arriva con un output sbagliato: chiedi o deduci il sintomo, poi 
 | "Si rifiuta / mette disclaimer su una richiesta legittima" | *Over-caution* | Il contesto professionale era dichiarato? | Dichiarare contesto e scopo legittimi |
 | "Sembrava sicuro ma era sbagliato" | *Loose confidence calibration* | Avevi chiesto di segnalare le incertezze? | Obbligo di marcare affermazioni non verificate e distinguere fatti da deduzioni |
 | "Banale, pieno di cliché" | *Next Token Prediction* (convergenza statistica) + *Steerability* lasca | Il brief era molto aperto? | Criteri osservabili, esempi, chiedere più alternative diverse e criticarle |
+| "Su `o3` / `Cursor` / `Midjourney` / `Ollama` non funziona come su Claude" | *Platform Awareness* (dialetto dello strumento target) | Stai usando CoT, prosa o prompt senza percorso su un tool con sintassi diversa? | Adatta con `target-tool-routing.md` (via CoT su reasoning, ancore file su IDE, descrittori su Midjourney) |
+| "Più correggo in questa chat, più ripete gli stessi errori" | *Working Memory* (*context rot*) | La sessione contiene ormai molti tentativi falliti e ipotesi vecchie? | Apri una sessione pulita o compatta con *re-supplying* solo di decisioni, vincoli e stato target |
 
 ## 7. Quale domanda per quale tipo di richiesta
 
@@ -134,6 +136,8 @@ Quando l'utente arriva con un output sbagliato: chiedi o deduci il sintomo, poi 
 | Dati potenzialmente riservati (CSV clinici, aziendali, di clienti) | Privacy Gate (3 domande); schema delle colonne; dove gira lo script (§10) |
 | Scegliere tra alternative / cambiare modello o strumento | Criteri e pesi (*Decision Modeling*); 5 task reali con input fissi; N run consecutivi richiesti (§10) |
 | Trasformare un lavoro riuscito in skill | Input e output approvato; regole che correggi ancora; criteri PASS/FAIL (§10) |
+| Prompt destinato a uno strumento esterno (`o3`, `Cursor`, `Ollama`, `Midjourney`, `n8n`…) | Quale strumento/modello esatto; percorsi/file o checkpoint; vincoli negativi e credenziali da escludere (`target-tool-routing.md`) |
+| Prompt incollato da scomporre, semplificare, dividere o adattare (*Decompiler*) | Operazione (`Break down`, `Adapt`, `Simplify`, `Split`); strumento sorgente e destinazione; dati inerti + rimozione segreti (`templates.md` §17) |
 
 ## 8. Trasformazioni
 

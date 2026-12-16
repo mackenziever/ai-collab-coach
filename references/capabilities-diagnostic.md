@@ -86,6 +86,7 @@ La *context window* è la memoria di lavoro: contiene prompt di sistema, cronolo
 - ***Front-loading***: aprire il prompt con obiettivo, ruolo operativo, criteri di qualità e vincoli inderogabili, **prima** dei materiali lunghi.
 - ***Chunking***: dividere testi voluminosi o progetti multi-fase in passaggi separati con output intermedi verificabili.
 - ***Re-supplying***: nelle conversazioni lunghe, richiamare esplicitamente vincoli e decisioni già prese, invece di "come detto sopra".
+- ***Context rot***: in sessioni molto lunghe con correzioni ripetute, ipotesi vecchie o fallite restano in finestra e inquinano i nuovi tentativi → per un compito nuovo apri una sessione pulita, oppure compatta attorno a decisioni attuali, vincoli, tentativi falliti e stato target.
 
 **Test del coach**: testo esteso? chat già lunga? più fasi? lavoro che continuerà in una nuova sessione? Se sì: quali 2-3 informazioni irrinunciabili vanno in cima, e conviene spezzare in fasi?
 
@@ -129,6 +130,9 @@ Prima di rilasciare il prompt, il coach chiede: *"Quali due rischi possono somma
 | *Knowledge* | Informazioni datate, generiche o errate su temi di nicchia | *Knowledge cutoff* o copertura disomogenea | *Web search*, documentazione aggiornata allegata (*retrieval*), strumenti dedicati |
 | *Working Memory* | Dimentica vincoli iniziali, ignora parti di un file lungo | Saturazione della finestra o attenzione non uniforme | *Front-loading*, *chunking*, *re-supplying*, oppure nuova chat |
 | *Steerability* | Fuori tema, logica incoerente, letterale ma inutile | Istruzioni vaghe, *reasoning drift*, *letter-over-spirit* | Criteri concreti e verificabili, scopo finale esplicito, ragionamento scomposto in step |
+| *Problem Awareness* / *Steerability* | Prompt con più compiti mescolati o lamento emotivo ("è tutto rotto") | Richiesta sovraccarica o priva di sintomo tecnico localizzato | *Split* in `Prompt 1` / `Prompt 2` (`templates.md` §17); estrarre file, riga, errore esatto e stato atteso |
+| *Working Memory* + *Agency* | L'IDE/agente tocca file sbagliati, riceve l'intero repo o va in loop silenzioso | Mancano ancore di percorso, limiti negativi, stop conditions o prove da tool | Ancora `File`/`Funzione`, `Non toccare`, `Done when:`, checkpoint basati su output reali dei comandi |
+| *Platform Awareness* | Prompt efficace su un modello ma fallisce su un altro (es. CoT su `o3`, prosa su Midjourney) | Dialetto o limiti dello strumento target non rispettati | Adattare con `references/target-tool-routing.md` e verificare con *Model Recency Gate* |
 
 ## 9. Protocollo diagnostico in 3 passi
 
