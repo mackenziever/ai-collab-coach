@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 (16/12/2026)
+
+Hardening, linter deterministico a zero token e ancoraggio automatico al codebase.
+
+- Hook (`extras/trigger-hook.py` e hook globale): aggiunti trigger inglesi `adapt|split|simplify|decompile|break down` con casi in `--selftest`.
+- `SKILL.md` e `references/target-tool-routing.md`: regola di ancoraggio proattivo al codebase locale (`Read`/`Glob`/`Grep` su `CLAUDE.md`, manifest e file citati per inserire percorsi, simboli e comandi di test reali nei prompt per IDE/agenti).
+- Nuovo `extras/lint_skill.py`: controllo deterministico offline di YAML, `len(description) <= 1024`, indici/ancore nei `references/`, link interni, segreti e matrice hook sui 18 casi della suite.
+- `references/worked-examples.md`: aggiunte 2 sessioni complete (F — Privacy Gate / *Zero-Share*; G — *Prompt Decompiler* + `o3`/`Cursor` + sicurezza).
+
 ## 0.4.0 (16/12/2026)
 
 Strumenti target esterni, *Prompt Decompiler* e sicurezza operativa (con adattamenti selettivi da `nidhinjs/prompt-master`, licenza MIT).

@@ -40,13 +40,14 @@ ai-collab-coach/
 │   ├── audit-scorecard.md                # punteggio di un prompt (4D × 4 proprietà × 4 impronte), report prima/dopo
 │   ├── templates.md                      # template per modalità e tipi di prompt (system prompt, agenti, skill, Decompiler…), nota di trasparenza
 │   ├── target-tool-routing.md            # dialetti per strumento esterno (o3, Cursor, Ollama, Midjourney, ComfyUI, LTX…), Recency Gate e sicurezza
-│   ├── worked-examples.md                # 5 sessioni complete, una per ogni tipo di richiesta
+│   ├── worked-examples.md                # 7 sessioni complete (inclusi Privacy Gate/Zero-Share e Prompt Decompiler/tool esterni)
 │   ├── multiplayer-teams-playbook.md     # livello team: single/multiplayer, 4 principi, autonomia graduale, pre-controllo, checklist di prontezza
 │   ├── scientific-rigor-and-evals.md     # dati sensibili, verificabilità, decision modeling, Skill & Eval Forge, benchmark, Run It Twice
 │   └── eval-prompts.md                   # 3 casi PASS/FAIL del livello scientifico (privacy, forge, benchmark)
 ├── THIRD_PARTY_NOTICES.md                # avviso e licenza MIT delle parti adattate da nidhinjs/prompt-master
 ├── extras/
-│   └── trigger-hook.py                   # facoltativo: attivazione garantita (vedi sotto)
+│   ├── trigger-hook.py                   # facoltativo: attivazione garantita (vedi sotto)
+│   └── lint_skill.py                     # verifica deterministica offline (YAML, indici, ancore, segreti, matrice hook)
 └── tests/
     └── run_suite.py                      # batteria di 18 casi (70 controlli) con verifiche automatiche (vedi tests/README.md)
 ```
@@ -167,7 +168,7 @@ Batteria di casi lanciati in sessioni pulite con controlli automatici sulle risp
 
 Le correzioni del primo giro hanno riguardato l'attivazione (frasi non riconosciute dall'hook) e il punteggio, che il modello stimava a occhio: ora `SKILL.md` impone di aprire prima `references/audit-scorecard.md` e di dare sempre i numeri. Con la 0.3.0 i test live hanno anche portato a rendere espliciti in `SKILL.md` il passaggio obbligatorio da `references/scientific-rigor-and-evals.md` (§4 e §6) al turno 1 per `Skill & Eval Forge` e `Benchmark` e la segnalazione di *Over-caution* sui log di sicurezza.
 
-Puoi ripetere le prove da 18 casi (70 controlli) su Claude Code con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
+Puoi eseguire il controllo deterministico offline (zero token) con `python extras/lint_skill.py` e ripetere le prove live da 18 casi (70 controlli) su Claude Code con `python tests/run_suite.py` (vedi [`tests/README.md`](tests/README.md)).
 
 **Limiti:** i controlli automatici di `tests/run_suite.py` usano espressioni regolari per verificare l'applicazione del metodo, quindi vanno affiancati dalla lettura umana delle risposte; la batteria completa da 16 casi su Claude Sonnet va rilanciata separatamente per aggiornare `tests/report.md` dopo le modifiche della 0.3.0; sessioni lunghe di molti turni non provate.
 

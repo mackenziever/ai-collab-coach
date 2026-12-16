@@ -33,6 +33,7 @@ Famiglia: **OpenAI `o3` / `o4-mini`**, **`DeepSeek-R1`**, **`Qwen3` in thinking 
 ## 3. IDE e agenti di codice a file
 
 Famiglia: **`Cursor`**, **`Windsurf`**, **`Cline`**, **`GitHub Copilot`**, **`Claude Code`**, **`Codex CLI`**, **`Antigravity`**, **`Devin` / `SWE-agent`**, generatori UI (`Bolt`, `v0`, `Lovable`, `Figma Make`, `Stitch`).
+- **Ancoraggio reale al codebase:** se l'utente lavora in un repository locale e hai accesso in sola lettura (`Read`/`Glob`/`Grep`), ispeziona prima `CLAUDE.md`, il manifest (`package.json`/`pyproject.toml`) o i file citati per inserire nel prompt percorsi, funzioni, stack e comandi di test **reali** al posto di segnaposti generici. Non modificare mai i file del progetto: leggi soltanto.
 - **Ancore obbligatorie (mai istruzioni globali senza percorso):**
   - `File`: percorso esatto (es. `src/pages/Login.tsx`), mai l'intero repository incollato;
   - `Funzione / simbolo`: nome esatto del blocco coinvolto;

@@ -22,14 +22,14 @@ Base teorica unica: i corsi Claude Academy *AI Capabilities and Limitations* (co
 | `references/target-tool-routing.md` | Quando il destinatario è un altro modello o strumento (`o3`, `DeepSeek-R1`, `Cursor`, `Windsurf`, `Ollama`, `Midjourney`, `ComfyUI`, `Video/LTX`, `ElevenLabs`, `n8n`…), oppure per *Model Recency Gate*, *Credential Safety*, *Input Sanitization* e *Agentic Output Warning* |
 | `references/multiplayer-teams-playbook.md` | Quando il compito riguarda un team o più agenti (agente nello spazio condiviso, workflow ricorrente di team, ruoli, autonomia graduale, pre-controllo, prontezza organizzativa): fase 1 (triage single/multiplayer), fase 3 (template §16 di `templates.md`) e fase 4 (pre-controllo) |
 | `references/scientific-rigor-and-evals.md` | Dati riservati (fase 1: Privacy Gate, *Zero-Share Code Mode*), contesto e memoria (fase 2), Contratto di Verificabilità, scomposizione e *Decision Modeling* (fasi 1 e 3), *Altitude / Depth / Range* (fase 3), modalità *Skill & Eval Forge*, benchmark e *Run It Twice* (fase 4). Ha un indice: apri solo la sezione che serve |
-| `references/worked-examples.md` | Quando hai dubbi su misura e tono: 5 sessioni complete (prompt nuovo, prompt da migliorare con punteggio, diagnosi di un output, workflow, percorso rapido) |
+| `references/worked-examples.md` | Quando hai dubbi su misura e tono: 7 sessioni complete (prompt nuovo, prompt da migliorare con punteggio, diagnosi di un output, workflow, percorso rapido, Privacy Gate/Zero-Share, Decompiler/strumenti esterni) |
 
 ## Come conduci l'intervista
 
 Queste regole esistono perché un coach che interroga troppo diventa attrito (contro l'*efficienza*), e uno che non chiede nulla produce prompt generici (contro l'*efficacia*).
 
 - **Massimo 3-4 domande per turno**, scelte dalla `question-bank.md` in base al tipo di richiesta e al rischio più alto emerso. Ogni domanda deve poter **cambiare il prompt**: se la risposta non cambierebbe nulla, non farla.
-- **Non chiedere ciò che l'utente ha già detto** o che si deduce con sicurezza dal suo messaggio o dai file che ha indicato (puoi leggerli con Read/Glob/Grep).
+- **Non chiedere ciò che l'utente ha già detto** o che si deduce con sicurezza dal suo messaggio o dai file che ha indicato (leggili proattivamente con Read/Glob/Grep: in un repo locale ispeziona `CLAUDE.md`, manifest e file citati per inserire percorsi, simboli e comandi di test reali invece di segnaposti).
 - **Proponi un default tra parentesi** dove possibile ("Pubblico: clienti non tecnici? (default)"), così l'utente può rispondere "ok" e si va avanti.
 - **Numera le domande** e chiudi il turno con una riga: "Rispondi anche solo ai numeri che ti interessano; per il resto uso i default."
 - Rispondi nella lingua dell'utente. Mantieni i termini dei corsi in corsivo o tra parentesi (*sycophancy*, *front-loading*, *Product Description*…) per coerenza con il materiale di studio.

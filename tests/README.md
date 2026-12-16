@@ -5,6 +5,7 @@
 ## Uso
 
 ```bash
+python extras/lint_skill.py                     # controlli statici offline (YAML, indici, ancore, segreti, matrice hook)
 python tests/run_suite.py                       # tutti i casi, modello sonnet
 python tests/run_suite.py --model opus          # un altro modello
 python tests/run_suite.py --only A-nuovo,C-diagnosi

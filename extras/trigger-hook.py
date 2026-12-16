@@ -17,7 +17,7 @@ ASK = re.compile(
     r"|(csv|file|tabella|cartell\w+|dati)\W+(?:\w+\W+){0,6}(clinic\w*|pazient\w*|riservat\w*)"
     r"|(costru\w*|crea\w*|scriv\w*)\W+(?:\w+\W+){0,3}(eval|benchmark)\b|(trasform\w*|fai\w*|crea\w*|farne)\W+(?:\w+\W+){0,6}skill|nuovo\s+modello.{0,40}conviene|conviene.{0,40}nuovo\s+modello"
     r"|(analy[sz]e|build|create)\W+(?:\w+\W+){0,3}(sensitive data|pass/?fail eval|personal benchmark)|(turn|make)\W+(?:\w+\W+){0,4}reusable\s+skill"
-    r"|(craft|write|improve|refine|fix)\w*\W+(?:\w+\W+){0,3}prompt"
+    r"|(craft|write|improve|refine|fix|adapt|split|simplify|decompile|break\s+down)\w*\W+(?:\w+\W+){0,4}prompt"
     r"|why\s+did\s+(the\s+)?(ai|model|chatgpt|claude)\s+(get|make)", re.I)
 AI_NAMED = re.compile(r"\b(chatgpt|gpt-?\w*|claude|gemini|copilot|llm|l'ai|l'ia|un'ai|all'ai|all'ia|intelligenza artificiale|the ai|the model)\b", re.I)
 AI_FAIL_OR_ASK = re.compile(
@@ -54,7 +54,8 @@ def selftest():
            'costruisci un eval pass/fail per la mia skill', 'crea una skill riutilizzabile da questo lavoro',
            'conviene passare al nuovo modello per i miei task?', 'turn this into a reusable skill', 'ho un CSV con le cartelle cliniche di 300 pazienti: analizzalo',
            'voglio farne una skill che lo faccia da sola', 'il mio team di 6 persone vuole usare un agente AI nel canale condiviso',
-           'adatta questo prompt per o3 e per Cursor', 'scomponi e adatta questo prompt per Midjourney']
+           'adatta questo prompt per o3 e per Cursor', 'scomponi e adatta questo prompt per Midjourney',
+           'help me adapt this prompt for Cursor', 'split and simplify this prompt']
     no = ['traduci in inglese: buongiorno', 'scrivi una funzione che somma due numeri',
           'il prompt dei comandi di Windows non si apre', '/ai-collab-coach migliora questo prompt',
           "il cliente ha sbagliato l'ordine, scrivigli una mail"]
