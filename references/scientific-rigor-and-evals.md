@@ -155,6 +155,8 @@ I benchmark pubblici saturano e si contaminano; conta solo un benchmark privato 
 
 Più costoso è l'errore (clinico, legale, finanziario, reputazionale), più alto è N. I controlli imposti da norme o sicurezza delle persone non si tolgono, qualunque sia il punteggio. Misurare senza collegare il punteggio a un'azione è teatro metrico.
 
+**Criterio di consegna turno 1:** prima di chiudere, verifica che la risposta contenga tutti e 3 i blocchi: (1) 5 task con **input salvati parola per parola** e PASS/FAIL, (2) *Run It Twice* in 2 chat pulite con *Memory* disattivata, (3) **regola decisionale pre-impostata** con `N` run consecutivi e controllo umano mantenuto.
+
 ---
 
 ## How to check the result
